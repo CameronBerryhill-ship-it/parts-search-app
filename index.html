@@ -1274,27 +1274,48 @@
     }
 
     const equipmentMakes = {
-      Tractor: ['Freightliner', 'International', 'Kenworth', 'Mack', 'Peterbilt', 'Volvo', 'Western Star'],
-      Trailer: ['East', 'Fontaine', 'Fruehauf', 'Great Dane', 'Hyundai', 'Manac', 'Stoughton', 'Strick', 'Thermo King', 'Trail King', 'Transcraft', 'Utility', 'Vanguard', 'Wabash', 'Wilson'],
-      Hostler: ['Autocar', 'BYD', 'Capacity', 'Kalmar', 'Ottawa', 'Terberg', 'TICO'],
-      Chassis: ['Cheetah', 'Dorsey', 'Hyundai', 'Pitts', 'Pratt', 'Stoughton', 'Transcraft']
+      Tractor: ['Freightliner', 'International', 'Isuzu', 'Kenworth', 'Mack', 'Peterbilt', 'Volvo', 'Western Star'],
+      Trailer: ['CIMC', 'Dorsey', 'East', 'Fontaine', 'Fruehauf', 'Great Dane', 'Hyundai Translead', 'Manac', 'Monon', 'Stoughton', 'Strick', 'Thermo King', 'Trail King', 'Trailmobile', 'Transcraft', 'Utility', 'Vanguard', 'Wabash', 'Wilson'],
+      Hostler: ['Autocar', 'BYD', 'Capacity', 'Kalmar Ottawa', 'Terberg', 'TICO'],
+      Chassis: ['Cheetah', 'CIMC', 'Dorsey', 'Hercules', 'Hyundai Translead', 'Pitts', 'Pratt', 'Stoughton', 'Strick', 'Transcraft']
     };
+
+    const makeAliases = {
+      "Autocar": ["AUTCR"],
+      "BYD": ["BYDMS", "BYTEC"],
+      "Capacity": ["CPCTY"],
+      "Freightliner": ["FRGHT"],
+      "Great Dane": ["GRTDN"],
+      "Hyundai Translead": ["Hyundai", "Translead", "HNDAI", "HYUND"],
+      "International": ["INTERNATIONA"],
+      "Kalmar Ottawa": ["Kalmar", "Ottawa", "KALMR", "OTAWA"],
+      "Kenworth": ["KNWRT"],
+      "Peterbilt": ["PTRBL", "Peterbuilt"],
+      "Stoughton": ["STGHT"],
+      "Strick": ["STRCK"],
+      "TICO": ["TICEC", "TICOX"],
+      "Utility": ["UTILT", "UTLTY"],
+      "Vanguard": ["VANGD"],
+      "Wabash": ["WABSH"]
+    };
+
+    const unclassifiedMakeCodes = ["ATROX", "CORBL", "DIMEN", "DIMTR", "FRDLT", "FRECS", "GALEG", "HINMT", "INTXX", "KNTRC", "LUFKN", "MOBPS", "NCIFL", "OPERBUS", "ORGEV", "OTTST", "TRLMS"];
 
     function fitmentMatches(label, equipment, make) {
       return label.split(/[,;|/&]+/).some(value => {
-        const normalized = value.toLowerCase().replace(/peterbuilt/g, 'peterbilt');
+        const normalized = value.toLowerCase().replace(/_/g, ' ');
         const hasWords = words => new RegExp('\\b' + words.toLowerCase() + '\\b').test(normalized);
         const explicitType = Object.keys(equipmentMakes).find(type => hasWords(type)) ||
           (hasWords('yard truck') || hasWords('hustler') ? 'Hostler' : hasWords('truck') ? 'Tractor' : '');
-        return (!make || hasWords(make)) &&
-          (!equipment || (explicitType ? explicitType === equipment : equipmentMakes[equipment].some(hasWords)));
+        const hasMake = name => hasWords(name) || (makeAliases[name] || []).some(hasWords);
+        return (!make || hasMake(make)) &&
+          (!equipment || (explicitType ? explicitType === equipment : equipmentMakes[equipment].some(hasMake)));
       });
     }
 
     function refreshFitmentFilters() {
       const equipment = el.equipmentFilter.value;
-      const makes = [...new Set(equipment ? equipmentMakes[equipment] : Object.values(equipmentMakes).flat())]
-        .filter(make => state.vehicleOptions.some(label => fitmentMatches(label, equipment, make)))
+      const makes = [...new Set(equipment ? equipmentMakes[equipment] : Object.values(equipmentMakes).flat().concat(unclassifiedMakeCodes))]
         .sort((a, b) => a.localeCompare(b));
       setFitmentOptions(el.makeFilter, 'All Makes', makes);
       const models = state.vehicleOptions.filter(label => fitmentMatches(label, equipment, el.makeFilter.value));
@@ -1355,13 +1376,25 @@
     function buildSearchOrClause(q) {
       const fields = ['part_number_original', 'description', 'manufacturer', 'notes'];
       if (state.hasVehicleColumn) fields.push('vehicle');
-      const alternatives = term => fields.map(field => {
-        const terms = /peterbilt|peterbuilt/i.test(term)
-          ? [term.replace(/peterbilt|peterbuilt/ig, 'Peterbilt'), term.replace(/peterbilt|peterbuilt/ig, 'Peterbuilt')]
-          : [term];
-        return terms.map(value => field + '.ilike.' + quoteFilterValue('%' + literalPattern(value) + '%')).join(',');
-      }).join(',');
-      const words = q.split(/\s+/);
+      const alternatives = term => {
+        const normalized = term.toLowerCase();
+        const family = Object.entries(makeAliases).find(([make, aliases]) =>
+          [make, ...aliases].some(name => name.toLowerCase() === normalized));
+        const clauses = fields.map(field => field + '.ilike.' + quoteFilterValue('%' + literalPattern(term) + '%'));
+        if (family) {
+          const fitmentFields = state.hasVehicleColumn ? ['vehicle', 'notes'] : ['notes'];
+          for (const field of fitmentFields) {
+            for (const name of [family[0], ...family[1]]) {
+              if (name.toLowerCase() !== normalized) {
+                clauses.push(field + '.ilike.' + quoteFilterValue('%' + literalPattern(name) + '%'));
+              }
+            }
+          }
+        }
+        return clauses.join(',');
+      };
+      const words = q.match(/hyundai\s+translead|kalmar\s+ottawa|great\s+dane|\S+/gi)
+        .map(term => term.replace(/\s+/g, ' '));
       const phrase = alternatives(q);
       return words.length === 1 ? phrase : phrase + ',and(' + words.map(word => 'or(' + alternatives(word) + ')').join(',') + ')';
     }
@@ -2381,6 +2414,7 @@
         }
         state.supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
         initializeSectionToggles();
+        refreshFitmentFilters();
         setSearchStatus('Ready to search');
         showMessage(el.bootMessage, 'App loaded.', 'success');
 
