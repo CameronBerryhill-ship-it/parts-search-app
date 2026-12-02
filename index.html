@@ -58,8 +58,7 @@
       --pill-orange: #854d0e;
       --pill-red: #991b1b;
     }
-    .app-heading h1 { margin-bottom: 0; }
-    .app-heading { margin-bottom: 12px; }
+    .search-heading-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     #themeToggle { width: auto; }
     #themeToggle:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
     * { box-sizing: border-box; }
@@ -374,34 +373,10 @@
 <body>
   <div class="wrap">
     <div class="card">
-      <div class="section-title app-heading">
-        <h1>Shared Parts Database</h1>
-        <button id="themeToggle" type="button" class="secondary" aria-pressed="false">Light mode</button>
-      </div>
-      <script>
-        (() => {
-          const root = document.documentElement;
-          const button = document.getElementById('themeToggle');
-          const applyTheme = theme => {
-            root.dataset.partsTheme = theme;
-            button.setAttribute('aria-pressed', String(theme === 'light'));
-          };
-
-      applyTheme(root.dataset.partsTheme);
-      button.addEventListener('click', () => {
-        const theme = root.dataset.partsTheme === 'light' ? 'dark' : 'light';
-        applyTheme(theme);
-        try {
-          localStorage.setItem('parts-search-theme', theme);
-        } catch {
-          // The toggle still works when browser storage is unavailable.
-        }
-      });
-    })();
-  </script>
-  <p class="muted">Upload large parts files, keep part numbers exact, match parts to manufacturers, and filter by truck / model.</p>
-  <div id="bootMessage"></div>
-</div>
+      <h1>Shared Parts Database</h1>
+      <p class="muted">Upload large parts files, keep part numbers exact, match parts to manufacturers, and filter by truck / model.</p>
+      <div id="bootMessage"></div>
+    </div>
 
 <div id="authCard" class="card">
   <div class="section-title">
@@ -569,14 +544,32 @@
         <h2 style="margin-bottom:6px;">Search and Sort Parts</h2>
         <p class="muted" style="margin-bottom:0;">Search by part number, description, part manufacturer, or vehicle make and year.</p>
       </div>
-      <div id="searchStatus" class="search-status">Ready to search</div>
-    </div>
-    <div class="section-title">
-      <div>
-        <h2 class="hidden">Search and Sort Parts</h2>
-        <p class="muted">Search by part number, description, part manufacturer, or vehicle make and year.</p>
+      <div class="search-heading-actions">
+        <button id="themeToggle" type="button" class="secondary">Switch to light mode</button>
+        <div id="searchStatus" class="search-status">Ready to search</div>
       </div>
     </div>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const button = document.getElementById('themeToggle');
+      const applyTheme = theme => {
+        root.dataset.partsTheme = theme;
+        button.textContent = theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode';
+      };
+
+      applyTheme(root.dataset.partsTheme);
+      button.addEventListener('click', () => {
+        const theme = root.dataset.partsTheme === 'light' ? 'dark' : 'light';
+        applyTheme(theme);
+        try {
+          localStorage.setItem('parts-search-theme', theme);
+        } catch {
+          // The toggle still works when browser storage is unavailable.
+        }
+      });
+    })();
+  </script>
     <div class="toolbar toolbar-polish">
       <div>
         <label>Search</label>
