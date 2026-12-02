@@ -5,6 +5,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shared Parts Database</title>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      try {
+        root.dataset.partsTheme = localStorage.getItem('parts-search-theme') === 'light' ? 'light' : 'dark';
+      } catch {
+        root.dataset.partsTheme = 'dark';
+      }
+    })();
+  </script>
   <style>
     :root {
       --bg: #0f172a;
@@ -17,20 +27,55 @@
       --danger: #ef4444;
       --border: #334155;
     }
+    :root {
+      color-scheme: dark;
+      --page-top: #020617;
+      --surface: #0b1220;
+      --surface-deep: #08101d;
+      --card-shadow: rgba(0, 0, 0, .25);
+      --row-hover: rgba(255, 255, 255, .04);
+      --row-stripe: rgba(255, 255, 255, .015);
+      --pill-green: #86efac;
+      --pill-orange: #fcd34d;
+      --pill-red: #fca5a5;
+    }
+    :root[data-parts-theme="light"] {
+      color-scheme: light;
+      --bg: #f1f5f9;
+      --page-top: #edf3f8;
+      --panel: #ffffff;
+      --panel-2: #e8eef5;
+      --surface: #f7f9fc;
+      --surface-deep: #eef3f8;
+      --muted: #475569;
+      --text: #172337;
+      --border: #a7b5c5;
+      --danger: #b91c1c;
+      --card-shadow: rgba(15, 23, 42, .09);
+      --row-hover: #e8f0fa;
+      --row-stripe: #f5f8fc;
+      --pill-green: #166534;
+      --pill-orange: #854d0e;
+      --pill-red: #991b1b;
+    }
+    .app-heading h1 { margin-bottom: 0; }
+    .app-heading { margin-bottom: 12px; }
+    #themeToggle { width: auto; }
+    #themeToggle:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: Arial, Helvetica, sans-serif;
-      background: linear-gradient(180deg, #020617 0%, #111827 100%);
+      background: linear-gradient(180deg, var(--page-top), var(--panel));
       color: var(--text);
     }
     .wrap { max-width: 1320px; margin: 0 auto; padding: 24px; }
     .card {
-      background: rgba(17, 24, 39, 0.95);
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 18px;
-      box-shadow: 0 12px 30px rgba(0,0,0,.25);
+      box-shadow: 0 12px 30px var(--card-shadow);
       margin-bottom: 18px;
     }
     h1, h2, h3, h4, p { margin-top: 0; }
@@ -45,7 +90,7 @@
       width: 100%;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: #0b1220;
+      background: var(--surface);
       color: var(--text);
       padding: 12px 14px;
       font-size: 14px;
@@ -69,7 +114,7 @@
     .toolbar { display: grid; grid-template-columns: 2fr 1.2fr 1.2fr 1fr 1fr; gap: 12px; align-items: end; }
     .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     .stat {
-      background: #0b1220;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px;
@@ -83,14 +128,14 @@
       vertical-align: top;
     }
     th {
-      background: #0b1220;
+      background: var(--surface);
       cursor: pointer;
       user-select: none;
       position: sticky;
       top: 0;
       z-index: 1;
     }
-    tr:hover td { background: rgba(255,255,255,.02); }
+    tr:hover td { background: var(--row-hover); }
     .pill {
       display: inline-block;
       padding: 5px 10px;
@@ -98,14 +143,14 @@
       font-size: 12px;
       font-weight: 700;
     }
-    .pill.green { background: rgba(34,197,94,.18); color: #86efac; }
-    .pill.orange { background: rgba(245,158,11,.18); color: #fcd34d; }
-    .pill.red { background: rgba(239,68,68,.18); color: #fca5a5; }
+    .pill.green { background: rgba(34,197,94,.18); color: var(--pill-green); }
+    .pill.orange { background: rgba(245,158,11,.18); color: var(--pill-orange); }
+    .pill.red { background: rgba(239,68,68,.18); color: var(--pill-red); }
     .review-item {
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px;
-      background: #0b1220;
+      background: var(--surface);
       margin-bottom: 12px;
     }
     .review-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -122,7 +167,7 @@
       border-radius: 12px;
       margin-bottom: 12px;
       border: 1px solid var(--border);
-      background: #0b1220;
+      background: var(--surface);
       white-space: pre-wrap;
     }
     .success { border-color: rgba(34,197,94,.4); }
@@ -130,7 +175,7 @@
     .error { border-color: rgba(239,68,68,.4); }
     .progress {
       height: 10px;
-      background: #0b1220;
+      background: var(--surface);
       border-radius: 999px;
       overflow: hidden;
       border: 1px solid var(--border);
@@ -145,7 +190,7 @@
     .footer-space { height: 24px; }
     .small { font-size: 12px; }
     .related-list { display: grid; gap: 10px; }
-    .related-chip { display:inline-block; padding:4px 8px; border-radius:999px; border:1px solid var(--border); background:#111827; margin:2px 6px 2px 0; font-size:12px; }
+    .related-chip { display:inline-block; padding:4px 8px; border-radius:999px; border:1px solid var(--border); background:var(--panel); margin:2px 6px 2px 0; font-size:12px; }
     .part-actions { display:flex; gap:8px; flex-wrap:wrap; }
     .card-collapsible .section-body { margin-top: 14px; }
     .card-collapsible.collapsed .section-body { display: none; }
@@ -161,7 +206,7 @@
       gap: 8px;
       padding: 10px 14px;
     }
-    .section-toggle:hover { background: rgba(255,255,255,.04); }
+    .section-toggle:hover { background: var(--row-hover); }
     .section-toggle .chev {
       display: inline-block;
       transition: transform .18s ease;
@@ -175,7 +220,7 @@
       padding: 6px 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: rgba(11,18,32,.75);
+      background: var(--surface);
       color: var(--muted);
       font-size: 12px;
       font-weight: 700;
@@ -199,7 +244,7 @@
       align-items:center;
       gap:14px;
       flex-wrap:wrap;
-      background: linear-gradient(135deg, rgba(34,197,94,.12), rgba(15,23,42,.2));
+      background: linear-gradient(135deg, rgba(34,197,94,.12), var(--surface));
     }
     .quick-jumps {
       display:flex;
@@ -210,7 +255,7 @@
       width:auto;
       padding:10px 14px;
       border-radius:999px;
-      background:#0b1220;
+      background:var(--surface);
       color:var(--text);
       border:1px solid var(--border);
       font-size:13px;
@@ -237,7 +282,7 @@
       padding:8px 12px;
       border-radius:999px;
       border:1px solid var(--border);
-      background:#0b1220;
+      background:var(--surface);
       color:var(--muted);
       font-size:12px;
       font-weight:700;
@@ -273,7 +318,7 @@
       gap:8px;
       padding:8px 12px;
       border-radius:999px;
-      background:#0b1220;
+      background:var(--surface);
       border:1px solid var(--border);
       font-size:12px;
       color:var(--text);
@@ -292,7 +337,7 @@
       border:1px solid var(--border);
       border-radius:16px;
       overflow:hidden;
-      background:#08101d;
+      background:var(--surface-deep);
     }
     .result-count {
       font-weight:700;
@@ -314,12 +359,12 @@
       padding:4px 8px;
       border-radius:999px;
       border:1px solid var(--border);
-      background:#0b1220;
+      background:var(--surface);
       font-size:12px;
       color:var(--muted);
     }
     tbody tr:nth-child(even) td {
-      background: rgba(255,255,255,.015);
+      background: var(--row-stripe);
     }
     @media (max-width: 1100px) {
       .toolbar.toolbar-polish { grid-template-columns: 1fr 1fr; }
@@ -329,10 +374,34 @@
 <body>
   <div class="wrap">
     <div class="card">
-      <h1>Shared Parts Database</h1>
-      <p class="muted">Upload large parts files, keep part numbers exact, match parts to manufacturers, and filter by truck / model.</p>
-      <div id="bootMessage"></div>
-    </div>
+      <div class="section-title app-heading">
+        <h1>Shared Parts Database</h1>
+        <button id="themeToggle" type="button" class="secondary" aria-pressed="false">Light mode</button>
+      </div>
+      <script>
+        (() => {
+          const root = document.documentElement;
+          const button = document.getElementById('themeToggle');
+          const applyTheme = theme => {
+            root.dataset.partsTheme = theme;
+            button.setAttribute('aria-pressed', String(theme === 'light'));
+          };
+
+      applyTheme(root.dataset.partsTheme);
+      button.addEventListener('click', () => {
+        const theme = root.dataset.partsTheme === 'light' ? 'dark' : 'light';
+        applyTheme(theme);
+        try {
+          localStorage.setItem('parts-search-theme', theme);
+        } catch {
+          // The toggle still works when browser storage is unavailable.
+        }
+      });
+    })();
+  </script>
+  <p class="muted">Upload large parts files, keep part numbers exact, match parts to manufacturers, and filter by truck / model.</p>
+  <div id="bootMessage"></div>
+</div>
 
 <div id="authCard" class="card">
   <div class="section-title">
