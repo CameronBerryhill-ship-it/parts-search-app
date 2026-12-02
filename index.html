@@ -368,6 +368,15 @@
     @media (max-width: 1100px) {
       .toolbar.toolbar-polish { grid-template-columns: 1fr 1fr; }
     }
+    .part-photo-cell { display: flex; align-items: center; gap: 8px; }
+    .part-photo-button { width: auto; padding: 5px 8px; white-space: nowrap; }
+    .part-photo-button:has(img:not([hidden])) { padding: 2px; }
+    .part-photo-thumbnail { display: block; width: 48px; height: 48px; object-fit: contain; border-radius: 6px; }
+    #partPhotoDialog { width: min(560px, calc(100% - 32px)); color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: 16px; }
+    #partPhotoDialog::backdrop { background: rgba(0, 0, 0, .55); }
+    #partPhotoDialog button { width: auto; }
+    #partPhotoPreview { display: block; width: 100%; max-height: 55vh; object-fit: contain; background: var(--surface); margin-bottom: 12px; }
+    .part-photo-thumbnail[hidden], #partPhotoPreview[hidden], .part-photo-button span[hidden] { display: none; }
   </style>
 </head>
 <body>
@@ -704,6 +713,19 @@
     </div>
   </div>
 </div>
+<dialog id="partPhotoDialog" aria-labelledby="partPhotoTitle">
+  <div class="section-title">
+    <h2 id="partPhotoTitle">Part photo</h2>
+    <button id="closePartPhoto" class="secondary" type="button">Close</button>
+  </div>
+  <img id="partPhotoPreview" alt="" hidden />
+  <p id="partPhotoStatus" class="muted small" role="status"></p>
+  <form id="partPhotoForm">
+    <label for="partPhotoFile">Choose a JPEG, PNG, or WebP photo up to 5 MB</label>
+    <input id="partPhotoFile" type="file" accept="image/jpeg,image/png,image/webp" required />
+    <div class="actions"><button id="savePartPhoto" type="submit">Save photo</button></div>
+  </form>
+</dialog>
 <div class="footer-space"></div>
 
   </div>
@@ -716,6 +738,9 @@
     const SUPABASE_URL = "https://asktsoajslylhuxajnic.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_TiND-DM-GZUcIVJ39EEvGQ_Tj7Fmwam";
 
+    const PART_PHOTO_BUCKET = 'part-photos';
+    const PART_PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+    const PART_PHOTO_LIMIT = 5 * 1024 * 1024;
     const REVIEW_PAGE_SIZE = 40;
 
     const state = {
@@ -1168,6 +1193,116 @@
       renderActiveFilters();
     }
 
+    function partPhotoPath(partId) {
+      return `parts/${partId}`;
+    }
+
+    async function loadPartThumbnails() {
+      const buttons = [...el.partsTbody.querySelectorAll('[data-photo-part-id]')];
+      if (!buttons.length || !state.user) return;
+      const paths = buttons.map(button => partPhotoPath(button.dataset.photoPartId));
+      const { data, error } = await state.supabase.storage.from(PART_PHOTO_BUCKET).createSignedUrls(paths, 3600);
+      if (error) return;
+      const urls = new Map((data || []).filter(item => !item.error && item.signedUrl).map(item => [item.path, item.signedUrl]));
+      buttons.forEach((button, index) => {
+        if (button.isConnected) updatePartThumbnail(button, urls.get(paths[index]));
+      });
+    }
+
+    function updatePartThumbnail(button, url) {
+      const img = button.querySelector('img');
+      const text = button.querySelector('span');
+      if (!url) return;
+      img.hidden = false;
+      text.hidden = true;
+      img.onerror = () => {
+        img.hidden = true;
+        text.hidden = false;
+      };
+      img.src = url;
+    }
+
+    function initializePartPhotos() {
+      const dialog = document.getElementById('partPhotoDialog');
+      const title = document.getElementById('partPhotoTitle');
+      const preview = document.getElementById('partPhotoPreview');
+      const status = document.getElementById('partPhotoStatus');
+      const form = document.getElementById('partPhotoForm');
+      const fileInput = document.getElementById('partPhotoFile');
+      const save = document.getElementById('savePartPhoto');
+      let selectedPart = null;
+      let requestNumber = 0;
+
+      function showPhoto(part, url) {
+        preview.hidden = true;
+        preview.alt = getPartLabel(part);
+        preview.onload = () => { preview.hidden = false; };
+        preview.onerror = () => { status.textContent = 'This photo could not be displayed.'; };
+        preview.src = url;
+      }
+
+      document.getElementById('closePartPhoto').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('close', () => {
+        requestNumber++;
+        selectedPart = null;
+        preview.removeAttribute('src');
+        preview.hidden = true;
+        form.reset();
+      });
+
+      el.partsTbody.addEventListener('click', async event => {
+        const button = event.target.closest('[data-photo-part-id]');
+        if (!button || save.disabled) return;
+        const part = partById(button.dataset.photoPartId);
+        if (!part || !state.user) return;
+        const request = ++requestNumber;
+        selectedPart = part;
+        title.textContent = `Photo for ${[part.part_number_original, part.manufacturer].filter(Boolean).join(' · ')}`;
+        status.textContent = 'Checking for a photo…';
+        dialog.showModal();
+        try {
+          const { data } = await state.supabase.storage.from(PART_PHOTO_BUCKET).createSignedUrls([partPhotoPath(part.id)], 3600);
+          if (request !== requestNumber || !dialog.open) return;
+          const url = data?.[0]?.signedUrl;
+          status.textContent = url ? '' : 'No photo available. You can add one below.';
+          if (url) showPhoto(part, url);
+        } catch {
+          if (request === requestNumber && dialog.open) status.textContent = 'The photo could not be loaded.';
+        }
+      });
+
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        const part = selectedPart;
+        const file = fileInput.files[0];
+        if (!part || !file || !state.user || save.disabled) return;
+        if (!PART_PHOTO_TYPES.includes(file.type) || file.size > PART_PHOTO_LIMIT) {
+          status.textContent = 'Choose a JPEG, PNG, or WebP photo up to 5 MB.';
+          return;
+        }
+        requestNumber++;
+        save.disabled = true;
+        status.textContent = 'Saving photo…';
+        try {
+          const storage = state.supabase.storage.from(PART_PHOTO_BUCKET);
+          const path = partPhotoPath(part.id);
+          const { error } = await storage.upload(path, file, { contentType: file.type, upsert: true, cacheControl: '60' });
+          if (error) throw error;
+          if (dialog.open && selectedPart === part) {
+            status.textContent = 'Photo saved.';
+            form.reset();
+            const { data } = await storage.createSignedUrl(path, 3600);
+            if (data?.signedUrl && dialog.open && selectedPart === part) showPhoto(part, data.signedUrl);
+          }
+          await loadPartThumbnails();
+        } catch (error) {
+          if (dialog.open && selectedPart === part) status.textContent = `Could not save photo: ${error.message || error}`;
+        } finally {
+          save.disabled = false;
+        }
+      });
+    }
+
     function renderPartsTable() {
       if (!state.filteredParts.length) {
         el.partsTbody.innerHTML = '<tr><td colspan="10" class="muted">No parts found.</td></tr>';
@@ -1176,7 +1311,13 @@
       }
       el.partsTbody.innerHTML = state.filteredParts.map(part => `
         <tr>
-          <td><div class="part-number">${escapeHtml(part.part_number_original)}</div></td>
+          <td><div class="part-photo-cell">
+            <button type="button" class="secondary small part-photo-button" data-photo-part-id="${escapeHtml(part.id)}" aria-label="Photo for ${escapeHtml(part.part_number_original)}">
+              <img class="part-photo-thumbnail" alt="" loading="lazy" hidden />
+              <span>Photo</span>
+            </button>
+            <div class="part-number">${escapeHtml(part.part_number_original)}</div>
+          </div></td>
           <td>${escapeHtml(part.description || '')}</td>
           <td>${escapeHtml(part.manufacturer || '')}</td>
           <td>${escapeHtml(normalizeVehicleDisplay(part))}</td>
@@ -1191,6 +1332,7 @@
             </div>
           </td>
         </tr>`).join('');
+      loadPartThumbnails().catch(error => console.warn('Photo thumbnails unavailable:', error));
       updateResultsMeta();
     }
 
@@ -2459,6 +2601,7 @@
         }
         state.supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
         initializeSectionToggles();
+        initializePartPhotos();
         refreshFitmentFilters();
         setSearchStatus('Ready to search');
         showMessage(el.bootMessage, 'App loaded.', 'success');
