@@ -498,14 +498,14 @@
     <div class="search-topline">
       <div>
         <h2 style="margin-bottom:6px;">Search and Sort Parts</h2>
-        <p class="muted" style="margin-bottom:0;">Search by part number, description, part manufacturer, or equipment make and model.</p>
+        <p class="muted" style="margin-bottom:0;">Search by part number, description, part manufacturer, or vehicle make and year.</p>
       </div>
       <div id="searchStatus" class="search-status">Ready to search</div>
     </div>
     <div class="section-title">
       <div>
         <h2 class="hidden">Search and Sort Parts</h2>
-        <p class="muted">Search by part number, description, part manufacturer, or equipment make and model.</p>
+        <p class="muted">Search by part number, description, part manufacturer, or vehicle make and year.</p>
       </div>
     </div>
     <div class="toolbar toolbar-polish">
@@ -517,22 +517,12 @@
         </div>
       </div>
       <div>
-        <label for="equipmentFilter">Equipment Type</label>
-        <select id="equipmentFilter">
-          <option value="">All Equipment</option>
-          <option>Tractor</option>
-          <option>Trailer</option>
-          <option>Hostler</option>
-          <option>Chassis</option>
-        </select>
-      </div>
-      <div>
         <label for="makeFilter">Vehicle Make</label>
         <select id="makeFilter"><option value="">All Makes</option></select>
       </div>
       <div>
-        <label for="vehicleFilter">Model / Fitment</label>
-        <select id="vehicleFilter"><option value="">All Models / Fitments</option></select>
+        <label for="yearFilter">Model Year</label>
+        <select id="yearFilter"><option value="">All Years</option></select>
       </div>
       <div>
         <label>Sort by</label>
@@ -738,9 +728,8 @@
       mergeAllExactBtn: document.getElementById('mergeAllExactBtn'),
       mergeAllPossibleBtn: document.getElementById('mergeAllPossibleBtn'),
       searchInput: document.getElementById('searchInput'),
-      equipmentFilter: document.getElementById('equipmentFilter'),
       makeFilter: document.getElementById('makeFilter'),
-      vehicleFilter: document.getElementById('vehicleFilter'),
+      yearFilter: document.getElementById('yearFilter'),
       sortBy: document.getElementById('sortBy'),
       sortDirection: document.getElementById('sortDirection'),
       partsTbody: document.getElementById('partsTbody'),
@@ -1088,9 +1077,9 @@
       if (!el.activeFilters) return;
       const chips = [];
       const q = el.searchInput.value.trim();
-      const vehicle = [el.equipmentFilter.value, el.makeFilter.value, el.vehicleFilter.value].filter(Boolean).join(' / ');
+      const vehicle = [el.makeFilter.value, el.yearFilter.value].filter(Boolean).join(' / ');
       if (q) chips.push(`<span class="filter-chip">Search: ${escapeHtml(q)} <button type="button" onclick="clearSearchOnly()">×</button></span>`);
-      if (vehicle) chips.push(`<span class="filter-chip">Equipment: ${escapeHtml(vehicle)} <button type="button" onclick="clearVehicleOnly()">×</button></span>`);
+      if (vehicle) chips.push(`<span class="filter-chip">Vehicle: ${escapeHtml(vehicle)} <button type="button" onclick="clearVehicleOnly()">×</button></span>`);
       if (el.sortBy.value !== 'ro_count' || el.sortDirection.value !== 'desc') {
         const sortLabel = el.sortBy.options[el.sortBy.selectedIndex]?.text || el.sortBy.value;
         const dirLabel = el.sortDirection.value === 'asc' ? 'Ascending' : 'Descending';
@@ -1301,25 +1290,21 @@
 
     const unclassifiedMakeCodes = ["ATROX", "CORBL", "DIMEN", "DIMTR", "FRDLT", "FRECS", "GALEG", "HINMT", "INTXX", "KNTRC", "LUFKN", "MOBPS", "NCIFL", "OPERBUS", "ORGEV", "OTTST", "TRLMS"];
 
-    function fitmentMatches(label, equipment, make) {
-      return label.split(/[,;|/&]+/).some(value => {
-        const normalized = value.toLowerCase().replace(/_/g, ' ');
-        const hasWords = words => new RegExp('\\b' + words.toLowerCase() + '\\b').test(normalized);
-        const explicitType = Object.keys(equipmentMakes).find(type => hasWords(type)) ||
-          (hasWords('yard truck') || hasWords('hustler') ? 'Hostler' : hasWords('truck') ? 'Tractor' : '');
-        const hasMake = name => hasWords(name) || (makeAliases[name] || []).some(hasWords);
-        return (!make || hasMake(make)) &&
-          (!equipment || (explicitType ? explicitType === equipment : equipmentMakes[equipment].some(hasMake)));
+    function fitmentYears(label, make) {
+      const names = make ? [make, ...(makeAliases[make] || [])] : [];
+      return label.split(/[,;|/&]+/).flatMap(fitment => {
+        const normalized = fitment.replace(/_/g, ' ');
+        if (names.length && !names.some(name => new RegExp('\\b' + name + '\\b', 'i').test(normalized))) return [];
+        return [normalized.match(/\b(?:19|20)\d{2}\b/)?.[0] || ''];
       });
     }
 
     function refreshFitmentFilters() {
-      const equipment = el.equipmentFilter.value;
-      const makes = [...new Set(equipment ? equipmentMakes[equipment] : Object.values(equipmentMakes).flat().concat(unclassifiedMakeCodes))]
+      const makes = [...new Set(Object.values(equipmentMakes).flat().concat(unclassifiedMakeCodes))]
         .sort((a, b) => a.localeCompare(b));
       setFitmentOptions(el.makeFilter, 'All Makes', makes);
-      const models = state.vehicleOptions.filter(label => fitmentMatches(label, equipment, el.makeFilter.value));
-      setFitmentOptions(el.vehicleFilter, 'All Models / Fitments', models);
+      const years = state.vehicleOptions.flatMap(label => fitmentYears(label, el.makeFilter.value));
+      setFitmentOptions(el.yearFilter, 'All Years', [...new Set(years.filter(Boolean))].sort().reverse());
     }
 
     function setFitmentOptions(select, placeholder, values) {
@@ -1359,7 +1344,7 @@
         state.vehicleOptions = [...values].sort((a, b) => a.localeCompare(b));
         state.vehicleOptionsLoaded = true;
         refreshFitmentFilters();
-        if (el.equipmentFilter.value || el.makeFilter.value || el.vehicleFilter.value) requestSearch('filter', true);
+        if (el.makeFilter.value || el.yearFilter.value) requestSearch('filter', true);
       } catch (err) {
         console.error('Vehicle filter load failed:', err);
       }
@@ -1400,11 +1385,11 @@
     }
 
     function applyFitmentFilter(query) {
-      const model = el.vehicleFilter.value;
-      const equipment = el.equipmentFilter.value;
+      const year = el.yearFilter.value;
       const make = el.makeFilter.value;
-      if (!model && !equipment && !make) return query;
-      const labels = model ? [model] : state.vehicleOptions.filter(label => fitmentMatches(label, equipment, make));
+      if (!year && !make) return query;
+      const labels = state.vehicleOptions.filter(label =>
+        fitmentYears(label, make).some(fitmentYear => !year || fitmentYear === year));
       if (!labels.length) return query.is('id', null);
       const notes = labels.flatMap(label => {
         const tag = 'Vehicle: ' + literalPattern(label);
@@ -2378,9 +2363,8 @@
     }
 
     function clearVehicleOnly() {
-      el.equipmentFilter.value = '';
       el.makeFilter.value = '';
-      el.vehicleFilter.value = '';
+      el.yearFilter.value = '';
       refreshFitmentFilters();
       state.currentPage = 1;
       loadParts('filter').catch(err => showMessage(el.uploadMessage, `Filter failed: ${escapeHtml(err.message)}`, 'error'));
@@ -2395,9 +2379,8 @@
 
     function clearAllFilters() {
       el.searchInput.value = '';
-      el.equipmentFilter.value = '';
       el.makeFilter.value = '';
-      el.vehicleFilter.value = '';
+      el.yearFilter.value = '';
       refreshFitmentFilters();
       el.sortBy.value = 'ro_count';
       el.sortDirection.value = 'desc';
@@ -2477,9 +2460,9 @@
             requestSearch('search', true);
           }
         });
-        [el.equipmentFilter, el.makeFilter, el.vehicleFilter].forEach(filter => {
+        [el.makeFilter, el.yearFilter].forEach(filter => {
           filter.addEventListener('change', () => {
-            if (filter !== el.vehicleFilter) refreshFitmentFilters();
+            if (filter !== el.yearFilter) refreshFitmentFilters();
             requestSearch('filter', true);
           });
         });
