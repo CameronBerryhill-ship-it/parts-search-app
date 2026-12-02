@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -242,7 +243,7 @@
       font-weight:700;
     }
     .toolbar.toolbar-polish {
-      grid-template-columns: minmax(260px, 2.2fr) minmax(170px, 1fr) minmax(150px, .9fr) minmax(140px, .8fr) auto auto;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     }
     .input-stack {
       display:grid;
@@ -333,317 +334,332 @@
       <div id="bootMessage"></div>
     </div>
 
-    <div id="authCard" class="card">
-      <div class="section-title">
-        <h2>Login</h2>
-        <span class="muted">Required before upload or editing</span>
-      </div>
-      <div id="authMessage"></div>
-      <div class="grid grid-2">
-        <div>
-          <label>Email</label>
-          <input id="email" type="email" placeholder="name@example.com" />
-        </div>
-        <div>
-          <label>Password</label>
-          <input id="password" type="password" placeholder="Password" />
-        </div>
+<div id="authCard" class="card">
+  <div class="section-title">
+    <h2>Login</h2>
+    <span class="muted">Required before upload or editing</span>
+  </div>
+  <div id="authMessage"></div>
+  <div class="grid grid-2">
+    <div>
+      <label>Email</label>
+      <input id="email" type="email" placeholder="name@example.com" />
+    </div>
+    <div>
+      <label>Password</label>
+      <input id="password" type="password" placeholder="Password" />
+    </div>
+  </div>
+  <div class="actions">
+    <button id="loginBtn" type="button">Login</button>
+    <button id="signupBtn" type="button" class="secondary">Create Account</button>
+  </div>
+</div>
+
+<div id="appShell" class="hidden">
+  <div id="dashboardCard" class="card">
+    <div class="section-title">
+      <div>
+        <h2>Dashboard</h2>
+        <p class="muted" id="userLine">Signed in</p>
       </div>
       <div class="actions">
-        <button id="loginBtn" type="button">Login</button>
-        <button id="signupBtn" type="button" class="secondary">Create Account</button>
+        <button id="refreshBtn" type="button" class="secondary">Refresh</button>
+        <button id="logoutBtn" type="button" class="danger">Logout</button>
       </div>
     </div>
+    <div class="section-body">
+    <div class="stats">
+      <div class="stat"><div class="muted">Total Parts</div><div class="big" id="statTotal">0</div></div>
+      <div class="stat"><div class="muted">Filtered Results</div><div class="big" id="statFiltered">0</div></div>
+      <div class="stat"><div class="muted">Top RO Count</div><div class="big" id="statTopRO">0</div></div>
+      <div class="stat"><div class="muted">Pending Review</div><div class="big" id="statPending">0</div></div>
+    </div>
+  </div>
 
-    <div id="appShell" class="hidden">
-      <div id="dashboardCard" class="card">
-        <div class="section-title">
-          <div>
-            <h2>Dashboard</h2>
-            <p class="muted" id="userLine">Signed in</p>
-          </div>
-          <div class="actions">
-            <button id="refreshBtn" type="button" class="secondary">Refresh</button>
-            <button id="logoutBtn" type="button" class="danger">Logout</button>
-          </div>
-        </div>
-        <div class="section-body">
-        <div class="stats">
-          <div class="stat"><div class="muted">Total Parts</div><div class="big" id="statTotal">0</div></div>
-          <div class="stat"><div class="muted">Filtered Results</div><div class="big" id="statFiltered">0</div></div>
-          <div class="stat"><div class="muted">Top RO Count</div><div class="big" id="statTopRO">0</div></div>
-          <div class="stat"><div class="muted">Pending Review</div><div class="big" id="statPending">0</div></div>
-        </div>
+  <div class="card hero-bar">
+    <div>
+      <h2 style="margin-bottom:6px;">Faster search workspace</h2>
+      <p class="muted" style="margin-bottom:0;">Jump to the section you need, keep search pinned near the top, and work the parts list without the page feeling crowded.</p>
+    </div>
+    <div class="quick-jumps">
+      <button type="button" class="jump-btn" onclick="document.getElementById('searchCard').scrollIntoView({ behavior: 'smooth', block: 'start' })">Search</button>
+      <button type="button" class="jump-btn" onclick="openSectionCard('uploadCard'); document.getElementById('uploadCard').scrollIntoView({ behavior: 'smooth', block: 'start' })">Upload</button>
+      <button type="button" class="jump-btn" onclick="openSectionCard('manualCard'); document.getElementById('manualCard').scrollIntoView({ behavior: 'smooth', block: 'start' })">Add Part</button>
+      <button type="button" class="jump-btn" onclick="document.getElementById('tableCard').scrollIntoView({ behavior: 'smooth', block: 'start' })">Results</button>
+    </div>
+    <div class="workspace-note">
+      <p class="muted">Upload, manual entry, review, and related-parts tools stay tucked away until you need them.</p>
+      <span class="section-hint">Search stays front and center</span>
+    </div>
+  </div>
+
+  <div id="uploadCard" class="card card-collapsible collapsed">
+    <div class="section-title">
+      <div>
+        <h2>Upload Parts List</h2>
+        <p class="muted">Recognizes generic files and Middle Mile exports like PARTNUMBER, MFGCODE, LINEDESC, RO Count, Model Concat, and MM Category.</p>
       </div>
-
-      <div class="card hero-bar">
-        <div>
-          <h2 style="margin-bottom:6px;">Faster search workspace</h2>
-          <p class="muted" style="margin-bottom:0;">Jump to the section you need, keep search pinned near the top, and work the parts list without the page feeling crowded.</p>
-        </div>
-        <div class="quick-jumps">
-          <button type="button" class="jump-btn" onclick="document.getElementById('searchCard').scrollIntoView({ behavior: 'smooth', block: 'start' })">Search</button>
-          <button type="button" class="jump-btn" onclick="openSectionCard('uploadCard'); document.getElementById('uploadCard').scrollIntoView({ behavior: 'smooth', block: 'start' })">Upload</button>
-          <button type="button" class="jump-btn" onclick="openSectionCard('manualCard'); document.getElementById('manualCard').scrollIntoView({ behavior: 'smooth', block: 'start' })">Add Part</button>
-          <button type="button" class="jump-btn" onclick="document.getElementById('tableCard').scrollIntoView({ behavior: 'smooth', block: 'start' })">Results</button>
-        </div>
-        <div class="workspace-note">
-          <p class="muted">Upload, manual entry, review, and related-parts tools stay tucked away until you need them.</p>
-          <span class="section-hint">Search stays front and center</span>
-        </div>
+      <button type="button" class="section-toggle secondary" data-target="uploadCard" data-label="Upload Tools"><span class="toggle-label">Open Upload Tools</span><span class="chev">▾</span></button>
+    </div>
+    <div class="section-body">
+    <div id="uploadMessage"></div>
+    <div id="scanProgressWrap" class="hidden">
+      <div class="progress"><div id="scanProgressBar"></div></div>
+    </div>
+    <div class="grid grid-3" style="margin-top: 12px;">
+      <div>
+        <label>Choose file</label>
+        <input id="partsFile" type="file" accept=".csv,.xlsx,.xls" />
       </div>
-
-      <div id="uploadCard" class="card card-collapsible collapsed">
-        <div class="section-title">
-          <div>
-            <h2>Upload Parts List</h2>
-            <p class="muted">Recognizes generic files and Middle Mile exports like PARTNUMBER, MFGCODE, LINEDESC, RO Count, Model Concat, and MM Category.</p>
-          </div>
-          <button type="button" class="section-toggle secondary" data-target="uploadCard" data-label="Upload Tools"><span class="toggle-label">Open Upload Tools</span><span class="chev">▾</span></button>
-        </div>
-        <div class="section-body">
-        <div id="uploadMessage"></div>
-        <div id="scanProgressWrap" class="hidden">
-          <div class="progress"><div id="scanProgressBar"></div></div>
-        </div>
-        <div class="grid grid-3" style="margin-top: 12px;">
-          <div>
-            <label>Choose file</label>
-            <input id="partsFile" type="file" accept=".csv,.xlsx,.xls" />
-          </div>
-          <div>
-            <label>Expected columns</label>
-            <input value="Middle Mile, Paccar tape, or Freightliner Corcentric files supported (.csv/.xlsx/.xls)" readonly />
-          </div>
-          <div>
-            <label>Import action</label>
-            <button id="scanUploadBtn" type="button">Scan Upload</button>
-          </div>
-        </div>
-        </div>
+      <div>
+        <label>Expected columns</label>
+        <input value="Middle Mile, Paccar tape, or Freightliner Corcentric files supported (.csv/.xlsx/.xls)" readonly />
       </div>
-
-      <div id="manualCard" class="card card-collapsible collapsed">
-        <div class="section-title">
-          <div>
-            <h2>Add Part Manually</h2>
-            <p class="muted">Add a single part with notes and optional related parts.</p>
-          </div>
-          <button type="button" class="section-toggle secondary" data-target="manualCard" data-label="Manual Entry"><span class="toggle-label">Open Manual Entry</span><span class="chev">▾</span></button>
-        </div>
-        <div class="section-body">
-        <div id="manualPartMessage"></div>
-        <div class="grid grid-3">
-          <div>
-            <label>Part Number</label>
-            <input id="manualPartNumber" type="text" placeholder="Enter part number" />
-          </div>
-          <div>
-            <label>Description</label>
-            <input id="manualDescription" type="text" placeholder="Enter description" />
-          </div>
-          <div>
-            <label>Manufacturer</label>
-            <input id="manualManufacturer" type="text" placeholder="Enter manufacturer" />
-          </div>
-          <div>
-            <label>Truck / Model</label>
-            <input id="manualVehicle" type="text" placeholder="Optional truck or model" />
-          </div>
-          <div>
-            <label>RO Count</label>
-            <input id="manualROCount" type="number" min="0" step="1" placeholder="0" />
-          </div>
-          <div>
-            <label>Related Parts</label>
-            <input id="manualRelatedParts" type="text" placeholder="Comma separated part numbers" />
-          </div>
-        </div>
-        <div style="margin-top: 12px;">
-          <label>Notes</label>
-          <textarea id="manualNotes" rows="4" placeholder="Write notes for this part"></textarea>
-        </div>
-        <div class="actions">
-          <button id="addManualPartBtn" type="button">Add Part</button>
-          <button id="clearManualPartBtn" type="button" class="secondary">Clear</button>
-        </div>
-        </div>
-      </div>
-
-      <div id="reviewCard" class="card card-collapsible collapsed hidden">
-        <div class="section-title">
-          <div>
-            <h2>Upload Review</h2>
-            <p class="muted">Matches by part number + manufacturer. Same part number from different manufacturers stays separate.</p>
-          </div>
-          <div class="actions">
-            <button type="button" class="section-toggle secondary" data-target="reviewCard" data-label="Review Queue"><span class="toggle-label">Open Review Queue</span><span class="chev">▾</span></button>
-            <button id="mergeAllExactBtn" type="button" class="secondary">Merge All Exact Duplicates</button>
-            <button id="mergeAllPossibleBtn" type="button" class="secondary">Merge All Possible Duplicates</button>
-            <button id="importApprovedBtn" type="button">Import Approved New Parts</button>
-          </div>
-        </div>
-        <div class="stats">
-          <div class="stat"><div class="muted">New Parts</div><div class="big" id="reviewNew">0</div></div>
-          <div class="stat"><div class="muted">Exact Duplicates</div><div class="big" id="reviewExact">0</div></div>
-          <div class="stat"><div class="muted">Possible Duplicates</div><div class="big" id="reviewPossible">0</div></div>
-          <div class="stat"><div class="muted">Rows Scanned</div><div class="big" id="reviewRows">0</div></div>
-        </div>
-        <div id="reviewList"></div>
-        </div>
-      </div>
-
-      <div id="searchCard" class="card search-card">
-        <div class="search-topline">
-          <div>
-            <h2 style="margin-bottom:6px;">Search and Sort Parts</h2>
-            <p class="muted" style="margin-bottom:0;">Search by part number, description, manufacturer, or truck / model.</p>
-          </div>
-          <div id="searchStatus" class="search-status">Ready to search</div>
-        </div>
-        <div class="section-title">
-          <div>
-            <h2 class="hidden">Search and Sort Parts</h2>
-            <p class="muted">Search by part number, description, manufacturer, or truck / model.</p>
-          </div>
-        </div>
-        <div class="toolbar toolbar-polish">
-          <div>
-            <label>Search</label>
-            <div class="input-stack">
-              <input id="searchInput" placeholder="Type a part number, description, manufacturer, or truck" />
-              <span class="muted small">Search updates after a short pause so typing stays smooth.</span>
-            </div>
-          </div>
-          <div>
-            <label>Truck / Model</label>
-            <select id="vehicleFilter">
-              <option value="">All Trucks / Models</option>
-            </select>
-          </div>
-          <div>
-            <label>Sort by</label>
-            <select id="sortBy">
-              <option value="ro_count">RO Count</option>
-              <option value="part_number_original">Part Number</option>
-              <option value="manufacturer">Manufacturer</option>
-              <option value="vehicle">Truck / Model</option>
-              <option value="description">Description</option>
-              <option value="notes">Notes</option>
-              <option value="created_at">Date Added</option>
-              <option value="updated_at">Updated</option>
-            </select>
-          </div>
-          <div>
-            <label>Direction</label>
-            <select id="sortDirection">
-              <option value="desc">Descending</option>
-              <option value="asc">Ascending</option>
-            </select>
-          </div>
-          <div>
-            <label>&nbsp;</label>
-            <button id="exportCsvBtn" type="button" class="secondary">Export Filtered CSV</button>
-          </div>
-          <div>
-            <label>&nbsp;</label>
-            <button id="clearFiltersBtn" type="button" class="secondary">Clear Filters</button>
-          </div>
-        </div>
-        <div id="activeFilters" class="chip-row"></div>
-      </div>
-
-      <div id="relatedCard" class="card card-collapsible hidden">
-        <div class="section-title">
-          <div>
-            <h2>Related Parts Manager</h2>
-            <p class="muted">Select a part from the table, then connect it to another existing part. This uses a real link table when the database is set up.</p>
-          </div>
-          <button type="button" class="section-toggle secondary" data-target="relatedCard" data-label="Related Parts"><span class="toggle-label">Hide Related Parts</span><span class="chev">▾</span></button>
-        </div>
-        <div class="section-body">
-        <div id="relatedMessage"></div>
-        <div class="grid grid-2">
-          <div>
-            <label>Selected Part</label>
-            <input id="selectedPartDisplay" readonly placeholder="Choose a part from the table below" />
-          </div>
-          <div>
-            <label>Link To Part</label>
-            <select id="relatedTargetSelect">
-              <option value="">Choose another part</option>
-            </select>
-          </div>
-        </div>
-        <div class="grid grid-2" style="margin-top:12px;">
-          <div>
-            <label>Link Note</label>
-            <input id="relatedLinkNote" type="text" placeholder="Optional note like use with, replace with, kit with" />
-          </div>
-          <div>
-            <label>&nbsp;</label>
-            <button id="linkRelatedBtn" type="button">Link Parts</button>
-          </div>
-        </div>
-        <div style="margin-top:16px;">
-          <h3>Current Linked Parts</h3>
-          <div id="relatedList" class="related-list"></div>
-        </div>
-        </div>
-      </div>
-
-      <div id="tableCard" class="card">
-        <div class="section-title">
-          <div>
-            <h2>Parts Table</h2>
-            <p class="muted">Shared master list.</p>
-          </div>
-        </div>
-        <div class="table-meta">
-          <div>
-            <div id="resultsLine" class="muted small">Loading results...</div>
-            <div id="tableSubline" class="small muted">Top matches refresh with search, filter, sort, and page changes.</div>
-          </div>
-          <div class="inline-actions">
-            <span class="table-tag">Fast mode on</span>
-          </div>
-        </div>
-        <div class="table-shell" style="overflow:auto; max-height: 65vh;">
-          <table>
-            <thead>
-              <tr>
-                <th data-sort="part_number_original">Part Number</th>
-                <th data-sort="description">Description</th>
-                <th data-sort="manufacturer">Manufacturer</th>
-                <th data-sort="vehicle">Truck / Model</th>
-                <th data-sort="ro_count">RO Count</th>
-                <th data-sort="created_at">Added</th>
-                <th data-sort="updated_at">Updated</th>
-                <th>Uploaded By</th>
-                <th data-sort="notes">Notes / Related</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="partsTbody"></tbody>
-          </table>
-        </div>
-        <div class="pager">
-          <button id="prevPageBtn" type="button" class="secondary">Previous</button>
-          <button id="nextPageBtn" type="button" class="secondary">Next</button>
-          <select id="pageSizeSelect" style="width:auto;">
-            <option value="50">50 rows</option>
-            <option value="100" selected>100 rows</option>
-            <option value="250">250 rows</option>
-          </select>
-          <div id="pageInfo" class="muted small">Page 1</div>
-        </div>
+      <div>
+        <label>Import action</label>
+        <button id="scanUploadBtn" type="button">Scan Upload</button>
       </div>
     </div>
-    <div class="footer-space"></div>
+    </div>
+  </div>
+
+  <div id="manualCard" class="card card-collapsible collapsed">
+    <div class="section-title">
+      <div>
+        <h2>Add Part Manually</h2>
+        <p class="muted">Add a single part with notes and optional related parts.</p>
+      </div>
+      <button type="button" class="section-toggle secondary" data-target="manualCard" data-label="Manual Entry"><span class="toggle-label">Open Manual Entry</span><span class="chev">▾</span></button>
+    </div>
+    <div class="section-body">
+    <div id="manualPartMessage"></div>
+    <div class="grid grid-3">
+      <div>
+        <label>Part Number</label>
+        <input id="manualPartNumber" type="text" placeholder="Enter part number" />
+      </div>
+      <div>
+        <label>Description</label>
+        <input id="manualDescription" type="text" placeholder="Enter description" />
+      </div>
+      <div>
+        <label>Manufacturer</label>
+        <input id="manualManufacturer" type="text" placeholder="Enter manufacturer" />
+      </div>
+      <div>
+        <label>Truck / Model</label>
+        <input id="manualVehicle" type="text" placeholder="Optional truck or model" />
+      </div>
+      <div>
+        <label>RO Count</label>
+        <input id="manualROCount" type="number" min="0" step="1" placeholder="0" />
+      </div>
+      <div>
+        <label>Related Parts</label>
+        <input id="manualRelatedParts" type="text" placeholder="Comma separated part numbers" />
+      </div>
+    </div>
+    <div style="margin-top: 12px;">
+      <label>Notes</label>
+      <textarea id="manualNotes" rows="4" placeholder="Write notes for this part"></textarea>
+    </div>
+    <div class="actions">
+      <button id="addManualPartBtn" type="button">Add Part</button>
+      <button id="clearManualPartBtn" type="button" class="secondary">Clear</button>
+    </div>
+    </div>
+  </div>
+
+  <div id="reviewCard" class="card card-collapsible collapsed hidden">
+    <div class="section-title">
+      <div>
+        <h2>Upload Review</h2>
+        <p class="muted">Matches by part number + manufacturer. Same part number from different manufacturers stays separate.</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="section-toggle secondary" data-target="reviewCard" data-label="Review Queue"><span class="toggle-label">Open Review Queue</span><span class="chev">▾</span></button>
+        <button id="mergeAllExactBtn" type="button" class="secondary">Merge All Exact Duplicates</button>
+        <button id="mergeAllPossibleBtn" type="button" class="secondary">Merge All Possible Duplicates</button>
+        <button id="importApprovedBtn" type="button">Import Approved New Parts</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="muted">New Parts</div><div class="big" id="reviewNew">0</div></div>
+      <div class="stat"><div class="muted">Exact Duplicates</div><div class="big" id="reviewExact">0</div></div>
+      <div class="stat"><div class="muted">Possible Duplicates</div><div class="big" id="reviewPossible">0</div></div>
+      <div class="stat"><div class="muted">Rows Scanned</div><div class="big" id="reviewRows">0</div></div>
+    </div>
+    <div id="reviewList"></div>
+    </div>
+  </div>
+
+  <div id="searchCard" class="card search-card">
+    <div class="search-topline">
+      <div>
+        <h2 style="margin-bottom:6px;">Search and Sort Parts</h2>
+        <p class="muted" style="margin-bottom:0;">Search by part number, description, part manufacturer, or equipment make and model.</p>
+      </div>
+      <div id="searchStatus" class="search-status">Ready to search</div>
+    </div>
+    <div class="section-title">
+      <div>
+        <h2 class="hidden">Search and Sort Parts</h2>
+        <p class="muted">Search by part number, description, part manufacturer, or equipment make and model.</p>
+      </div>
+    </div>
+    <div class="toolbar toolbar-polish">
+      <div>
+        <label>Search</label>
+        <div class="input-stack">
+          <input id="searchInput" placeholder="Part number or e.g. Volvo brake chamber" />
+          <span class="muted small">Search updates after a short pause so typing stays smooth.</span>
+        </div>
+      </div>
+      <div>
+        <label for="equipmentFilter">Equipment Type</label>
+        <select id="equipmentFilter">
+          <option value="">All Equipment</option>
+          <option>Tractor</option>
+          <option>Trailer</option>
+          <option>Hostler</option>
+          <option>Chassis</option>
+        </select>
+      </div>
+      <div>
+        <label for="makeFilter">Vehicle Make</label>
+        <select id="makeFilter"><option value="">All Makes</option></select>
+      </div>
+      <div>
+        <label for="vehicleFilter">Model / Fitment</label>
+        <select id="vehicleFilter"><option value="">All Models / Fitments</option></select>
+      </div>
+      <div>
+        <label>Sort by</label>
+        <select id="sortBy">
+          <option value="ro_count">RO Count</option>
+          <option value="part_number_original">Part Number</option>
+          <option value="manufacturer">Manufacturer</option>
+          <option value="vehicle">Truck / Model</option>
+          <option value="description">Description</option>
+          <option value="notes">Notes</option>
+          <option value="created_at">Date Added</option>
+          <option value="updated_at">Updated</option>
+        </select>
+      </div>
+      <div>
+        <label>Direction</label>
+        <select id="sortDirection">
+          <option value="desc">Descending</option>
+          <option value="asc">Ascending</option>
+        </select>
+      </div>
+      <div>
+        <label>&nbsp;</label>
+        <button id="exportCsvBtn" type="button" class="secondary">Export Filtered CSV</button>
+      </div>
+      <div>
+        <label>&nbsp;</label>
+        <button id="clearFiltersBtn" type="button" class="secondary">Clear Filters</button>
+      </div>
+    </div>
+    <div id="activeFilters" class="chip-row"></div>
+  </div>
+
+  <div id="relatedCard" class="card card-collapsible hidden">
+    <div class="section-title">
+      <div>
+        <h2>Related Parts Manager</h2>
+        <p class="muted">Select a part from the table, then connect it to another existing part. This uses a real link table when the database is set up.</p>
+      </div>
+      <button type="button" class="section-toggle secondary" data-target="relatedCard" data-label="Related Parts"><span class="toggle-label">Hide Related Parts</span><span class="chev">▾</span></button>
+    </div>
+    <div class="section-body">
+    <div id="relatedMessage"></div>
+    <div class="grid grid-2">
+      <div>
+        <label>Selected Part</label>
+        <input id="selectedPartDisplay" readonly placeholder="Choose a part from the table below" />
+      </div>
+      <div>
+        <label>Link To Part</label>
+        <select id="relatedTargetSelect">
+          <option value="">Choose another part</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid grid-2" style="margin-top:12px;">
+      <div>
+        <label>Link Note</label>
+        <input id="relatedLinkNote" type="text" placeholder="Optional note like use with, replace with, kit with" />
+      </div>
+      <div>
+        <label>&nbsp;</label>
+        <button id="linkRelatedBtn" type="button">Link Parts</button>
+      </div>
+    </div>
+    <div style="margin-top:16px;">
+      <h3>Current Linked Parts</h3>
+      <div id="relatedList" class="related-list"></div>
+    </div>
+    </div>
+  </div>
+
+  <div id="tableCard" class="card">
+    <div class="section-title">
+      <div>
+        <h2>Parts Table</h2>
+        <p class="muted">Shared master list.</p>
+      </div>
+    </div>
+    <div class="table-meta">
+      <div>
+        <div id="resultsLine" class="muted small">Loading results...</div>
+        <div id="tableSubline" class="small muted">Top matches refresh with search, filter, sort, and page changes.</div>
+      </div>
+      <div class="inline-actions">
+        <span class="table-tag">Fast mode on</span>
+      </div>
+    </div>
+    <div class="table-shell" style="overflow:auto; max-height: 65vh;">
+      <table>
+        <thead>
+          <tr>
+            <th data-sort="part_number_original">Part Number</th>
+            <th data-sort="description">Description</th>
+            <th data-sort="manufacturer">Manufacturer</th>
+            <th data-sort="vehicle">Truck / Model</th>
+            <th data-sort="ro_count">RO Count</th>
+            <th data-sort="created_at">Added</th>
+            <th data-sort="updated_at">Updated</th>
+            <th>Uploaded By</th>
+            <th data-sort="notes">Notes / Related</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="partsTbody"></tbody>
+      </table>
+    </div>
+    <div class="pager">
+      <button id="prevPageBtn" type="button" class="secondary">Previous</button>
+      <button id="nextPageBtn" type="button" class="secondary">Next</button>
+      <select id="pageSizeSelect" style="width:auto;">
+        <option value="50">50 rows</option>
+        <option value="100" selected>100 rows</option>
+        <option value="250">250 rows</option>
+      </select>
+      <div id="pageInfo" class="muted small">Page 1</div>
+    </div>
+  </div>
+</div>
+<div class="footer-space"></div>
+
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
   <script>
     const SUPABASE_URL = "https://asktsoajslylhuxajnic.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_TiND-DM-GZUcIVJ39EEvGQ_Tj7Fmwam";
@@ -667,6 +683,7 @@
       loadStartedAt: 0,
       loadWatchdogTimer: null,
       vehicleOptionsLoaded: false,
+      vehicleOptions: [],
       relatedTargetParts: [],
       review: { rowsScanned: 0, newParts: [], exactDuplicates: [], possibleDuplicates: [] },
       reviewVisible: { newParts: REVIEW_PAGE_SIZE, exactDuplicates: REVIEW_PAGE_SIZE, possibleDuplicates: REVIEW_PAGE_SIZE },
@@ -721,6 +738,8 @@
       mergeAllExactBtn: document.getElementById('mergeAllExactBtn'),
       mergeAllPossibleBtn: document.getElementById('mergeAllPossibleBtn'),
       searchInput: document.getElementById('searchInput'),
+      equipmentFilter: document.getElementById('equipmentFilter'),
+      makeFilter: document.getElementById('makeFilter'),
       vehicleFilter: document.getElementById('vehicleFilter'),
       sortBy: document.getElementById('sortBy'),
       sortDirection: document.getElementById('sortDirection'),
@@ -1069,9 +1088,9 @@
       if (!el.activeFilters) return;
       const chips = [];
       const q = el.searchInput.value.trim();
-      const vehicle = el.vehicleFilter.value;
+      const vehicle = [el.equipmentFilter.value, el.makeFilter.value, el.vehicleFilter.value].filter(Boolean).join(' / ');
       if (q) chips.push(`<span class="filter-chip">Search: ${escapeHtml(q)} <button type="button" onclick="clearSearchOnly()">×</button></span>`);
-      if (vehicle) chips.push(`<span class="filter-chip">Truck / Model: ${escapeHtml(vehicle)} <button type="button" onclick="clearVehicleOnly()">×</button></span>`);
+      if (vehicle) chips.push(`<span class="filter-chip">Equipment: ${escapeHtml(vehicle)} <button type="button" onclick="clearVehicleOnly()">×</button></span>`);
       if (el.sortBy.value !== 'ro_count' || el.sortDirection.value !== 'desc') {
         const sortLabel = el.sortBy.options[el.sortBy.selectedIndex]?.text || el.sortBy.value;
         const dirLabel = el.sortDirection.value === 'asc' ? 'Ascending' : 'Descending';
@@ -1254,6 +1273,40 @@
         </div>`).join('');
     }
 
+    const equipmentMakes = {
+      Tractor: ['Freightliner', 'International', 'Kenworth', 'Mack', 'Peterbilt', 'Volvo', 'Western Star'],
+      Trailer: ['East', 'Fontaine', 'Fruehauf', 'Great Dane', 'Hyundai', 'Manac', 'Stoughton', 'Strick', 'Thermo King', 'Trail King', 'Transcraft', 'Utility', 'Vanguard', 'Wabash', 'Wilson'],
+      Hostler: ['Autocar', 'BYD', 'Capacity', 'Kalmar', 'Ottawa', 'Terberg', 'TICO'],
+      Chassis: ['Cheetah', 'Dorsey', 'Hyundai', 'Pitts', 'Pratt', 'Stoughton', 'Transcraft']
+    };
+
+    function fitmentMatches(label, equipment, make) {
+      return label.split(/[,;|/&]+/).some(value => {
+        const normalized = value.toLowerCase().replace(/peterbuilt/g, 'peterbilt');
+        const hasWords = words => new RegExp('\\b' + words.toLowerCase() + '\\b').test(normalized);
+        const explicitType = Object.keys(equipmentMakes).find(type => hasWords(type)) ||
+          (hasWords('yard truck') || hasWords('hustler') ? 'Hostler' : hasWords('truck') ? 'Tractor' : '');
+        return (!make || hasWords(make)) &&
+          (!equipment || (explicitType ? explicitType === equipment : equipmentMakes[equipment].some(hasWords)));
+      });
+    }
+
+    function refreshFitmentFilters() {
+      const equipment = el.equipmentFilter.value;
+      const makes = [...new Set(equipment ? equipmentMakes[equipment] : Object.values(equipmentMakes).flat())]
+        .filter(make => state.vehicleOptions.some(label => fitmentMatches(label, equipment, make)))
+        .sort((a, b) => a.localeCompare(b));
+      setFitmentOptions(el.makeFilter, 'All Makes', makes);
+      const models = state.vehicleOptions.filter(label => fitmentMatches(label, equipment, el.makeFilter.value));
+      setFitmentOptions(el.vehicleFilter, 'All Models / Fitments', models);
+    }
+
+    function setFitmentOptions(select, placeholder, values) {
+      const previous = select.value;
+      select.replaceChildren(new Option(placeholder, ''), ...values.map(value => new Option(value, value)));
+      if (values.includes(previous)) select.value = previous;
+    }
+
     async function populateVehicleFilter() {
       if (state.vehicleOptionsLoaded) return;
       try {
@@ -1267,6 +1320,7 @@
           const { data, error } = await state.supabase
             .from('parts')
             .select(selectFields)
+            .order('id')
             .range(from, from + pageSize - 1);
 
           if (error) throw error;
@@ -1281,36 +1335,58 @@
           if (data.length < pageSize) keepGoing = false;
         }
 
-        const vehicles = [...values].sort((a, b) => a.localeCompare(b));
-        const current = el.vehicleFilter.value;
-        el.vehicleFilter.innerHTML = '<option value="">All Trucks / Models</option>' +
-          vehicles.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
-        if (vehicles.includes(current)) el.vehicleFilter.value = current;
+        state.vehicleOptions = [...values].sort((a, b) => a.localeCompare(b));
         state.vehicleOptionsLoaded = true;
+        refreshFitmentFilters();
+        if (el.equipmentFilter.value || el.makeFilter.value || el.vehicleFilter.value) requestSearch('filter', true);
       } catch (err) {
         console.error('Vehicle filter load failed:', err);
       }
     }
 
+    function quoteFilterValue(value) {
+      return '"' + value.replace(/[\\"]/g, character => '\\' + character) + '"';
+    }
+
+    function literalPattern(value) {
+      return value.replace(/[\\%_]/g, character => '\\' + character).replace(/\*/g, '_');
+    }
+
     function buildSearchOrClause(q) {
-      const cleaned = String(q || '').replace(/,/g, ' ').replace(/[()]/g, ' ').trim();
-      if (!cleaned) return '';
-      const pattern = `%${cleaned}%`;
-      const clauses = [
-        `part_number_original.ilike.${pattern}`,
-        `description.ilike.${pattern}`,
-        `manufacturer.ilike.${pattern}`,
-        `notes.ilike.${pattern}`
-      ];
-      if (state.hasVehicleColumn) clauses.push(`vehicle.ilike.${pattern}`);
-      return clauses.join(',');
+      const fields = ['part_number_original', 'description', 'manufacturer', 'notes'];
+      if (state.hasVehicleColumn) fields.push('vehicle');
+      const alternatives = term => fields.map(field => {
+        const terms = /peterbilt|peterbuilt/i.test(term)
+          ? [term.replace(/peterbilt|peterbuilt/ig, 'Peterbilt'), term.replace(/peterbilt|peterbuilt/ig, 'Peterbuilt')]
+          : [term];
+        return terms.map(value => field + '.ilike.' + quoteFilterValue('%' + literalPattern(value) + '%')).join(',');
+      }).join(',');
+      const words = q.split(/\s+/);
+      const phrase = alternatives(q);
+      return words.length === 1 ? phrase : phrase + ',and(' + words.map(word => 'or(' + alternatives(word) + ')').join(',') + ')';
+    }
+
+    function applyFitmentFilter(query) {
+      const model = el.vehicleFilter.value;
+      const equipment = el.equipmentFilter.value;
+      const make = el.makeFilter.value;
+      if (!model && !equipment && !make) return query;
+      const labels = model ? [model] : state.vehicleOptions.filter(label => fitmentMatches(label, equipment, make));
+      if (!labels.length) return query.is('id', null);
+      const notes = labels.flatMap(label => {
+        const tag = 'Vehicle: ' + literalPattern(label);
+        return [tag, tag + ' |%'].flatMap(pattern => [pattern, '% | ' + pattern])
+          .map(pattern => 'notes.ilike.' + quoteFilterValue(pattern));
+      }).join(',');
+      if (!state.hasVehicleColumn) return query.or(notes);
+      const vehicles = 'vehicle.in.(' + labels.map(quoteFilterValue).join(',') + ')';
+      return query.or(vehicles + ',and(or(vehicle.is.null,vehicle.eq.""),or(' + notes + '))');
     }
 
     async function fetchPartsPage() {
       const q = el.searchInput.value.trim();
       const sortBy = el.sortBy.value;
       const direction = el.sortDirection.value;
-      const selectedVehicle = el.vehicleFilter.value;
       const from = (state.currentPage - 1) * state.pageSize;
       const to = from + state.pageSize - 1;
       const sortField = sortBy === 'vehicle' && !state.hasVehicleColumn ? 'part_number_original' : sortBy;
@@ -1319,17 +1395,11 @@
         .from('parts')
         .select('*', { count: 'planned' })
         .order(sortField, { ascending: direction === 'asc' })
+        .order('id')
         .range(from, to);
 
-      if (selectedVehicle) {
-        if (state.hasVehicleColumn) query = query.eq('vehicle', selectedVehicle);
-        else query = query.ilike('notes', `%Vehicle: ${selectedVehicle}%`);
-      }
-
-      if (q) {
-        const orClause = buildSearchOrClause(q);
-        if (orClause) query = query.or(orClause);
-      }
+      query = applyFitmentFilter(query);
+      if (q) query = query.or(buildSearchOrClause(q));
 
       const { data, error, count } = await query;
       if (error) throw error;
@@ -2275,7 +2345,10 @@
     }
 
     function clearVehicleOnly() {
+      el.equipmentFilter.value = '';
+      el.makeFilter.value = '';
       el.vehicleFilter.value = '';
+      refreshFitmentFilters();
       state.currentPage = 1;
       loadParts('filter').catch(err => showMessage(el.uploadMessage, `Filter failed: ${escapeHtml(err.message)}`, 'error'));
     }
@@ -2289,7 +2362,10 @@
 
     function clearAllFilters() {
       el.searchInput.value = '';
+      el.equipmentFilter.value = '';
+      el.makeFilter.value = '';
       el.vehicleFilter.value = '';
+      refreshFitmentFilters();
       el.sortBy.value = 'ro_count';
       el.sortDirection.value = 'desc';
       state.currentPage = 1;
@@ -2367,10 +2443,11 @@
             requestSearch('search', true);
           }
         });
-        el.vehicleFilter.addEventListener('change', () => {
-          if (debouncedLoadParts && debouncedLoadParts.cancel) debouncedLoadParts.cancel();
-          state.currentPage = 1;
-          loadParts('filter').catch(err => showMessage(el.uploadMessage, `Filter failed: ${escapeHtml(err.message)}`, 'error'));
+        [el.equipmentFilter, el.makeFilter, el.vehicleFilter].forEach(filter => {
+          filter.addEventListener('change', () => {
+            if (filter !== el.vehicleFilter) refreshFitmentFilters();
+            requestSearch('filter', true);
+          });
         });
         el.sortBy.addEventListener('change', () => {
           if (debouncedLoadParts && debouncedLoadParts.cancel) debouncedLoadParts.cancel();
@@ -2438,5 +2515,6 @@
     window.toggleSectionCard = toggleSectionCard;
     init();
   </script>
+
 </body>
 </html>
