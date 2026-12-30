@@ -499,19 +499,23 @@ body{background:var(--page-top)}.wrap{max-width:none;padding:14px 24px}body:has(
       <p class="muted small">Basic vehicle details only, not verified OEM parts fitment.</p></section>
     </div>
     <div id="monthlyImportPanel" class="card ui-page-hidden" aria-labelledby="monthlyTitle">
-      <div class="section-title"><div><h2 id="monthlyTitle">Monthly RO count import</h2><p class="muted">Add usage for one reporting month. Only RO counts are updated.</p></div><button class="secondary" id="downloadMonthlyTemplate" type="button">Download template</button></div>
+      <div class="section-title"><div><h2 id="monthlyTitle">Monthly RO count import</h2><p class="muted">Add usage for one reporting month. Existing part details are protected; new parts can be created after review.</p></div><button class="secondary" id="downloadMonthlyTemplate" type="button">Download template</button></div>
       <div class="monthly-steps" id="monthlySteps"><span class="current">1 · Upload</span><span>2 · Map &amp; scan</span><span>3 · Review &amp; import</span></div>
       <div class="grid grid-2"><div><label for="monthlyPeriod">Reporting month</label><input id="monthlyPeriod" type="month" required><p class="small muted">Use a file containing only usage during this month.</p></div><div id="monthlyFileSlot"></div></div>
       <div class="actions"><button id="monthlyRead" type="button">Read file</button></div>
       <div id="monthlyMapping" hidden><h3>Column mapping</h3><div class="grid grid-2"><div><label for="monthlyPnColumn">Part number</label><select id="monthlyPnColumn"></select></div><div><label for="monthlyCountColumn">RO count</label><select id="monthlyCountColumn"></select></div></div><p class="muted small">Other columns are ignored. Keep original part numbers formatted as text.</p><div id="monthlyScanSlot"></div></div>
       <div id="monthlySummary" hidden>
-      <div class="stats monthly-summary"><div class="stat"><div class="muted">Ready</div><div class="big" id="monthlyReady">0</div></div><div class="stat"><div class="muted">Needs selection</div><div class="big" id="monthlyAmbiguous">0</div></div><div class="stat"><div class="muted">New / unmatched</div><div class="big" id="monthlyNew">0</div></div><div class="stat"><div class="muted">Invalid / zero</div><div class="big" id="monthlyInvalid">0</div></div></div>
-      <p id="monthlyReviewMessage" role="status" class="muted"></p>
+      <div class="stats monthly-summary"><div class="stat"><div class="muted">Ready</div><div class="big" id="monthlyReady">0</div></div><div class="stat"><div class="muted">Needs review</div><div class="big" id="monthlyAmbiguous">0</div></div><div class="stat"><div class="muted">New candidates</div><div class="big" id="monthlyNew">0</div></div><div class="stat"><div class="muted">Invalid / zero</div><div class="big" id="monthlyInvalid">0</div></div></div>
+      <div class="card" style="margin:12px 0;padding:14px">
+        <label class="confirm-check"><input id="monthlyCreateNew" type="checkbox"> <strong>Create new parts from unmatched part numbers</strong></label>
+        <p class="small muted" style="margin:6px 0 0">Off by default. New records use only the part number and monthly count; title and manufacturer are marked for review. Conflicting numbers are excluded. Uncheck individual new parts to skip them.</p>
+      </div>
+      <p id="monthlyReviewMessage" role="status" class="muted" aria-live="polite"></p>
       <div class="table-shell monthly-review-table"><table><thead><tr><th>Part number</th><th>Current count</th><th>Monthly count</th><th>New total</th><th>Match / action</th></tr></thead><tbody id="monthlyReviewTbody"></tbody></table></div>
       <div class="actions"><button id="monthlyShowMore" class="secondary" type="button" hidden>Show more</button><button id="monthlyDownloadIssues" class="secondary" type="button">Export unresolved rows</button></div>
-      <label class="confirm-check"><input id="monthlyConfirm" type="checkbox"> I confirm the file covers only this month, and any unresolved or invalid rows shown will be excluded. This month can only be imported once.</label>
+      <label class="confirm-check"><input id="monthlyConfirm" type="checkbox"> I confirm the file covers only this month. Only the matched parts and selected new parts will be imported; unresolved or invalid rows will be excluded. This month can only be imported once.</label>
       <div class="actions"><button id="monthlyCommit" type="button" disabled>Apply monthly RO counts</button></div></div>
-      <section class="monthly-history"><h3>Import history</h3><div id="monthlyHistory" class="muted small">Loading…</div></section>
+      <section class="monthly-history"><div class="section-title"><h3>Import history</h3><button id="monthlyNewReview" class="secondary" type="button">Review new part titles</button></div><div id="monthlyHistory" class="muted small">Loading…</div></section>
     </div>
   </main>
 </div>
@@ -871,6 +875,7 @@ body{background:var(--page-top)}.wrap{max-width:none;padding:14px 24px}body:has(
   <form id="partTitleForm">
     <label for="partTitleInput">Part title / description</label>
     <textarea id="partTitleInput" rows="3" required></textarea>
+    <div id="newPartManufacturerField" hidden><label for="newPartManufacturer">Manufacturer (optional)</label><input id="newPartManufacturer" maxlength="120" placeholder="Assign manufacturer when known"><p class="muted small">Leave blank until the manufacturer is verified.</p></div>
     <p class="muted small">Future imports retain this title and add RO counts to the existing part number and manufacturer.</p>
     <p id="partTitleStatus" role="status" aria-live="polite"></p>
     <div class="part-actions"><button type="submit" id="savePartTitle">Save title</button><button type="button" id="cancelPartTitle" class="secondary">Cancel</button></div>
@@ -1789,7 +1794,7 @@ body{background:var(--page-top)}.wrap{max-width:none;padding:14px 24px}body:has(
       const status = document.getElementById('partTitleStatus');
       const save = document.getElementById('savePartTitle');
       const cancel = document.getElementById('cancelPartTitle');
-      let id = null, busy = false;
+      let id = null, busy = false, unassigned=false;
       el.partsTbody.addEventListener('click', event => {
         const button = event.target.closest('[data-edit-title-part-id]');
         if (!button || busy) return;
@@ -1798,6 +1803,8 @@ body{background:var(--page-top)}.wrap{max-width:none;padding:14px 24px}body:has(
         id = part.id;
         document.getElementById('partTitleIdentity').textContent = [part.part_number_original,part.manufacturer].filter(Boolean).join(' · ');
         input.value = part.description || '';
+        unassigned=part.manufacturer==='UNASSIGNED';document.getElementById('newPartManufacturerField').hidden=!unassigned;
+        document.getElementById('newPartManufacturer').value='';
         status.textContent = '';
         dialog.showModal();
         input.focus();
@@ -1809,13 +1816,17 @@ body{background:var(--page-top)}.wrap{max-width:none;padding:14px 24px}body:has(
         if (busy || !id) return;
         const description = input.value.trim();
         if (!description) { status.textContent = 'Enter a title.'; return; }
-        busy = save.disabled = cancel.disabled = input.disabled = true;
+        busy = save.disabled = cancel.disabled = input.disabled = document.getElementById('newPartManufacturer').disabled = true;
         status.textContent = 'Saving…';
         try {
-          const {data,error} = await state.supabase.from('parts').update({description}).eq('id',id).select('id,description').single();
+          const manufacturer=unassigned?normalizeManufacturer(document.getElementById('newPartManufacturer').value):'';
+          const payload=manufacturer&&manufacturer!=='UNASSIGNED'?{description,manufacturer}:{description};
+          let q=state.supabase.from('parts').update(payload).eq('id',id);
+          if(unassigned)q=q.eq('manufacturer','UNASSIGNED');
+          const {data,error}=await q.select('id,description,manufacturer').single();
           if (error || !data) throw error || new Error('No part was updated.');
           for (const part of [...state.allParts,...state.filteredParts]) {
-            if (part.id === id) part.description = data.description;
+            if (part.id === id) {part.description=data.description;part.manufacturer=data.manufacturer;}
           }
           renderPartsTable();
           dialog.close();
@@ -1824,7 +1835,7 @@ body{background:var(--page-top)}.wrap{max-width:none;padding:14px 24px}body:has(
           status.textContent = 'Could not complete title update: ' + (error.message || String(error));
           if (!dialog.open) console.warn(status.textContent);
         } finally {
-          busy = save.disabled = cancel.disabled = input.disabled = false;
+          busy = save.disabled = cancel.disabled = input.disabled = document.getElementById('newPartManufacturer').disabled = false;
         }
       });
     }
@@ -2273,7 +2284,7 @@ body{background:var(--page-top)}.wrap{max-width:none;padding:14px 24px}body:has(
       }
     }
 
-    // MONTHLY_IMPORT_V1 — no existing record metadata is written by this import.
+    // MONTHLY_IMPORT_V1 — V2: opt-in new records; no existing metadata written by import.
     const monthly = { rows: [], groups: [], invalid: [], scanned: 0, limit: 50, file: null, period:'', history: [], historyReady:false, busy:false, generation:0, vin:null, vinRequest:0 };
     const byId = id => document.getElementById(id);
     function monthLabel(value) {
@@ -2335,10 +2346,12 @@ body{background:var(--page-top)}.wrap{max-width:none;padding:14px 24px}body:has(
       [byId('monthlyPnColumn'),byId('monthlyCountColumn')].forEach(s=>s.addEventListener('change',()=>{monthly.generation++;clearMonthlyReview()}));
       byId('monthlyRead').addEventListener('click',readMonthlyFile);
       byId('monthlyConfirm').addEventListener('change',updateMonthlyCommitButton);
+      byId('monthlyCreateNew').addEventListener('change',()=>{byId('monthlyConfirm').checked=false;renderMonthlyReview()});
+      byId('monthlyNewReview').addEventListener('click',()=>{showPage('search');el.makeFilter.value='';refreshFitmentFilters();el.yearFilter.value='';el.searchInput.value='UNASSIGNED';requestSearch('search',true)});
       byId('monthlyShowMore').addEventListener('click',()=>{monthly.limit+=50;renderMonthlyReview()});
       byId('monthlyCommit').addEventListener('click',applyMonthlyCounts);
       byId('downloadMonthlyTemplate').addEventListener('click',()=>downloadMonthlyCsv('monthly-parts-template.csv',[['Part Number','RO Count'],['EXAMPLE-PART','3']]));
-      byId('monthlyDownloadIssues').addEventListener('click',()=>downloadMonthlyCsv('monthly-import-unresolved.csv',[['Part Number','RO Count','Issue'],...monthly.groups.filter(g=>!g.target).map(g=>[g.pn,g.increment,g.candidates.length?'Select matching record':'New or unmatched']),...monthly.invalid.map(x=>[x.pn,x.raw,x.reason])]));
+      byId('monthlyDownloadIssues').addEventListener('click',()=>{const creates=new Set(monthlyPlan().create);downloadMonthlyCsv('monthly-import-unresolved.csv',[['Part Number','RO Count','Issue'],...monthly.groups.filter(g=>!g.target&&!creates.has(g)).map(g=>[g.pn,g.increment,g.candidates.length?'Select matching record':g.newConflict?'Conflicting normalized numbers in file':'New part not selected']),...monthly.invalid.map(x=>[x.pn,x.raw,x.reason])])});
       // copy current search results with existing photos, titles, links intact.
       el.partsTbody.addEventListener('click',async(e)=>{
         const b=e.target.closest('[data-copy-number]');if(!b)return;
@@ -2388,25 +2401,25 @@ body{background:var(--page-top)}.wrap{max-width:none;padding:14px 24px}body:has(
     function resetReview(){monthly.generation++;monthly.rows=[];monthly.file=null;monthly.history=[];monthly.historyReady=false;clearMonthlyReview();byId('monthlyMapping').hidden=true;if(el.partsFile)el.partsFile.value=''; el.reviewCard.classList.add('hidden');}
     function setMonthlyStep(index){[...byId('monthlySteps').children].forEach((node,i)=>{node.classList.toggle('current',i===index);node.setAttribute('aria-current',i===index?'step':'false')})}
     function clearMonthlyReview(){
-      monthly.groups=[];monthly.invalid=[];monthly.scanned=0;monthly.period='';monthly.limit=50;byId('monthlySummary').hidden=true;byId('monthlyConfirm').checked=false;
+      monthly.groups=[];monthly.invalid=[];monthly.scanned=0;monthly.period='';monthly.limit=50;byId('monthlySummary').hidden=true;byId('monthlyConfirm').checked=false;byId('monthlyCreateNew').checked=false;
       state.review={rowsScanned:0,newParts:[],exactDuplicates:[],possibleDuplicates:[]};setMonthlyStep(monthly.rows.length?1:0);updateStats();updateMonthlyCommitButton();
     }
     function setMonthlyBusy(on){
-      monthly.busy=on;[el.partsFile,byId('monthlyPeriod'),byId('monthlyRead'),el.scanUploadBtn,byId('monthlyPnColumn'),byId('monthlyCountColumn'),byId('monthlyConfirm')].forEach(x=>x.disabled=on);
-      byId('monthlyReviewTbody').querySelectorAll('select').forEach(s=>s.disabled=on);updateMonthlyCommitButton();
+      monthly.busy=on;[el.partsFile,byId('monthlyPeriod'),byId('monthlyRead'),el.scanUploadBtn,byId('monthlyPnColumn'),byId('monthlyCountColumn'),byId('monthlyConfirm'),byId('monthlyCreateNew')].forEach(x=>x.disabled=on);
+      byId('monthlyReviewTbody').querySelectorAll('select,input').forEach(s=>s.disabled=on);updateMonthlyCommitButton();
     }
     async function refreshMonthlyHistory(){
       if(!state.user||!state.supabase)return;
       const userId=state.user.id;
       try{
-        const {data,error}=await state.supabase.from('parts_monthly_imports').select('import_month,completed_at,parts_updated,ro_count_added,rows_scanned,rows_excluded').order('completed_at',{ascending:false});
+        const {data,error}=await state.supabase.from('parts_monthly_imports').select('import_month,completed_at,parts_updated,parts_created,ro_count_added,rows_scanned,rows_excluded').order('completed_at',{ascending:false});
         if(error)throw error;if(state.user?.id!==userId)return;
         monthly.history=data||[];monthly.historyReady=true;
         const last=monthly.history[0];const label=last?'Last updated: '+new Date(last.completed_at).toLocaleString()+' · '+monthLabel(last.import_month)+' usage':'No monthly import recorded yet';
         byId('monthlyLast').textContent=label;byId('navHistory').textContent=label;
         byId('monthlyHistory').replaceChildren();
         for(const h of monthly.history.slice(0,12)){
-          const p=document.createElement('p');p.textContent=monthLabel(h.import_month)+' · '+Number(h.parts_updated).toLocaleString()+' parts · +'+Number(h.ro_count_added).toLocaleString()+' RO · '+new Date(h.completed_at).toLocaleString();byId('monthlyHistory').append(p)
+          const p=document.createElement('p');p.textContent=monthLabel(h.import_month)+' · '+Number(h.parts_updated-(h.parts_created||0)).toLocaleString()+' updated · '+Number(h.parts_created||0).toLocaleString()+' created · +'+Number(h.ro_count_added).toLocaleString()+' RO · '+new Date(h.completed_at).toLocaleString();byId('monthlyHistory').append(p)
         }
         if(!last)byId('monthlyHistory').textContent='No successful monthly imports yet.';
       }catch(e){monthly.historyReady=false;byId('monthlyLast').textContent='Monthly import setup required';byId('navHistory').textContent='Monthly import unavailable';byId('monthlyHistory').textContent='Run the supplied monthly migration first. Counts will not be imported without the database history.'}
@@ -2443,16 +2456,19 @@ body{background:var(--page-top)}.wrap{max-width:none;padding:14px 24px}body:has(
       existing.forEach(p=>{const exact=String(p.part_number_original??'');if(exact)push(byExact,exact,p);const norm=normalizePartNumber(exact);if(norm)push(byNorm,norm,p)});
       for(const row of rows){
         const pn=String(row[pnColumn]??'').trim(),raw=row[countColumn],count=parseMonthlyCount(raw);
-        if(!pn||!normalizePartNumber(pn)||count===null||count===0){invalid.push({pn,raw,reason:!pn?'Missing part number':count===0?'Zero usage':count===null?'Invalid count':'Invalid part number'});continue}
+        if(!pn||pn.length>256||!normalizePartNumber(pn)||count===null||count===0){invalid.push({pn,raw,reason:!pn?'Missing part number':count===0?'Zero usage':count===null?'Invalid count':'Invalid part number'});continue}
         const g=groups.get(pn)||{pn,increment:0,sourceRows:0,candidates:[],target:null};
         g.increment+=count;g.sourceRows++;groups.set(pn,g);
       }
-      const out=[];
+      const out=[],normFrequency=new Map();
+      for(const g of groups.values()){const norm=normalizePartNumber(g.pn);normFrequency.set(norm,(normFrequency.get(norm)||0)+1)}
       for(const g of groups.values()){
         if(!Number.isSafeInteger(g.increment)||g.increment>2147483647){invalid.push({pn:g.pn,raw:g.increment,reason:'Aggregate count exceeds limit',sourceRows:g.sourceRows});continue}
         const exact=byExact.get(g.pn)||[];
         const candidates=exact.length?exact:byNorm.get(normalizePartNumber(g.pn))||[];
-        g.candidates=candidates;g.target=exact.length===1?exact[0]:null;g.exact=exact.length===1;out.push(g);
+        g.candidates=candidates;g.target=exact.length===1?exact[0]:null;g.exact=exact.length===1;
+        g.newConflict=!candidates.length&&normFrequency.get(normalizePartNumber(g.pn))>1;
+        g.newEligible=!candidates.length&&!g.newConflict;g.includeNew=g.newEligible;out.push(g);
       }
       return {groups:out,invalid};
     }
@@ -2479,18 +2495,21 @@ body{background:var(--page-top)}.wrap{max-width:none;padding:14px 24px}body:has(
       const matches=monthly.groups.filter(g=>g.target), ids=new Set(), duplicate=new Set();
       for(const g of matches){const id=String(g.target.id);if(ids.has(id))duplicate.add(id);ids.add(id)}
       const overflow=matches.some(g=>!Number.isSafeInteger(Number(g.target.ro_count||0)+g.increment)||Number(g.target.ro_count||0)+g.increment>2147483647||Number(g.target.ro_count||0)<0);
-      const excluded=monthly.groups.filter(g=>!g.target).reduce((n,g)=>n+g.sourceRows,0)+monthly.invalid.reduce((n,x)=>n+(x.sourceRows||1),0);
-      return {matches,duplicate,overflow,excluded,add:matches.reduce((a,g)=>a+g.increment,0)};
+      const create=byId('monthlyCreateNew')?.checked?monthly.groups.filter(g=>!g.target&&g.newEligible&&g.includeNew):[];
+      const selected=new Set(create);
+      const excluded=monthly.groups.filter(g=>!g.target&&!selected.has(g)).reduce((n,g)=>n+g.sourceRows,0)+monthly.invalid.reduce((n,x)=>n+(x.sourceRows||1),0);
+      const tooMany=matches.length+create.length>50000;
+      return {matches,create,duplicate,overflow,tooMany,excluded,add:[...matches,...create].reduce((a,g)=>a+g.increment,0)};
     }
     function renderMonthlyReview(){
       const body=byId('monthlyReviewTbody');body.replaceChildren();
-      const plan=monthlyPlan(), pending=monthly.groups.filter(g=>!g.target);
-      byId('monthlyReady').textContent=plan.matches.length;byId('monthlyAmbiguous').textContent=pending.filter(g=>g.candidates.length).length;byId('monthlyNew').textContent=pending.filter(g=>!g.candidates.length).length;byId('monthlyInvalid').textContent=monthly.invalid.length;
-      byId('monthlyReviewMessage').textContent=monthLabel(monthly.period)+' · '+monthly.scanned+' source rows · '+plan.matches.length+' matched records · +'+plan.add.toLocaleString()+' ROs · '+plan.excluded+' source rows excluded.'+(plan.duplicate.size?' Resolve duplicate target selections before importing.':'')+(plan.overflow?' Count limit exceeded; review file.':'');
+      const plan=monthlyPlan(), pending=monthly.groups.filter(g=>!g.target), selected=new Set(plan.create);
+      byId('monthlyReady').textContent=plan.matches.length;byId('monthlyAmbiguous').textContent=pending.filter(g=>g.candidates.length||g.newConflict).length;byId('monthlyNew').textContent=pending.filter(g=>g.newEligible).length;byId('monthlyInvalid').textContent=monthly.invalid.length;
+      byId('monthlyReviewMessage').textContent=monthLabel(monthly.period)+' · '+monthly.scanned+' source rows · '+plan.matches.length+' matched records · '+plan.create.length+' new parts selected · +'+plan.add.toLocaleString()+' ROs · '+plan.excluded+' source rows excluded.'+(plan.duplicate.size?' Resolve duplicate target selections before importing.':'')+(plan.overflow?' Count limit exceeded; review file.':'')+(plan.tooMany?' Maximum 50,000 affected parts per import.':'');
       const ordered=[...pending,...plan.matches];
       for(const g of ordered.slice(0,monthly.limit)){
         const tr=document.createElement('tr');
-        const values=[g.pn,g.target?String(g.target.ro_count||0):'—',g.increment,g.target?Number(g.target.ro_count||0)+g.increment:'—'];
+        const values=[g.pn,g.target?String(g.target.ro_count||0):selected.has(g)?'0 (new)':'—',g.increment,g.target?Number(g.target.ro_count||0)+g.increment:selected.has(g)?g.increment:'—'];
         for(const v of values){const td=document.createElement('td');td.textContent=String(v);tr.append(td)}
         const td=document.createElement('td');
         if(g.exact){td.textContent='Exact · '+(g.target.manufacturer||'Unknown manufacturer')+' · '+(g.target.description||'')}
@@ -2498,7 +2517,12 @@ body{background:var(--page-top)}.wrap{max-width:none;padding:14px 24px}body:has(
           const select=document.createElement('select');select.setAttribute('aria-label','Choose match for '+g.pn);select.append(new Option('Exclude / select a matching part',''));
           for(const p of g.candidates)select.append(new Option([p.part_number_original,p.manufacturer,p.description,normalizeVehicleDisplay(p)].filter(Boolean).join(' · '),String(p.id)));
           select.value=g.target?String(g.target.id):'';select.addEventListener('change',()=>{g.target=g.candidates.find(p=>String(p.id)===select.value)||null;byId('monthlyConfirm').checked=false;renderMonthlyReview()});td.append(select)
-        }else{td.textContent='New / unmatched — add manually with count 0, then rescan before importing';}
+        }else if(g.newConflict){td.textContent='Excluded · conflicting number formats in report; standardize and rescan'}
+        else if(g.newEligible&&byId('monthlyCreateNew').checked){
+          const label=document.createElement('label'), check=document.createElement('input');check.type='checkbox';check.checked=g.includeNew;check.disabled=monthly.busy;check.setAttribute('aria-label','Create '+g.pn);
+          check.addEventListener('change',()=>{g.includeNew=check.checked;byId('monthlyConfirm').checked=false;renderMonthlyReview()});
+          label.append(check,selected.has(g)?' Create · needs title review':' Excluded');td.append(label);
+        }else{td.textContent='New · enable Create new parts to include';}
         tr.append(td);body.append(tr)
       }
       for(const x of monthly.invalid.slice(0,Math.max(0,monthly.limit-ordered.length))){
@@ -2509,21 +2533,22 @@ body{background:var(--page-top)}.wrap{max-width:none;padding:14px 24px}body:has(
     }
     function updateMonthlyCommitButton(){
       const b=byId('monthlyCommit');if(!b)return;const p=monthlyPlan();
-      b.disabled=monthly.busy||!monthly.historyReady||!monthly.period||monthly.period!==byId('monthlyPeriod').value||!p.matches.length||p.duplicate.size>0||p.overflow||!byId('monthlyConfirm').checked||monthly.history.some(h=>h.import_month.slice(0,7)===monthly.period);
+      b.disabled=monthly.busy||!monthly.historyReady||!monthly.period||monthly.period!==byId('monthlyPeriod').value||!(p.matches.length+p.create.length)||p.duplicate.size>0||p.overflow||p.tooMany||!byId('monthlyConfirm').checked||monthly.history.some(h=>h.import_month.slice(0,7)===monthly.period);
     }
     async function applyMonthlyCounts(){
       updateMonthlyCommitButton();if(byId('monthlyCommit').disabled)return;
       const p=monthlyPlan(),period=monthly.period,scanned=monthly.scanned,token=monthly.generation;
       const rows=p.matches.map(g=>({id:String(g.target.id),part_number:String(g.target.part_number_original),manufacturer:String(g.target.manufacturer||''),increment:g.increment}));
-      if(!confirm('Add '+p.add.toLocaleString()+' ROs to '+p.matches.length+' parts for '+monthLabel(period)+'? This month is recorded once. '+p.excluded+' source rows will be excluded.'))return;
+      const newRows=p.create.map(g=>({part_number:g.pn,increment:g.increment}));
+      if(!confirm('Add '+p.add.toLocaleString()+' ROs for '+monthLabel(period)+'? Update '+rows.length+' existing parts and create '+newRows.length+' new parts. This month is recorded once. '+p.excluded+' source rows will be excluded.'))return;
       setMonthlyBusy(true);
       try{
-        const {data,error}=await state.supabase.rpc('apply_parts_monthly_counts',{p_month:period+'-01',p_rows:rows,p_scanned:scanned,p_excluded:p.excluded});
+        const {data,error}=await state.supabase.rpc('apply_parts_monthly_counts_v2',{p_month:period+'-01',p_rows:rows,p_new_rows:newRows,p_scanned:scanned,p_excluded:p.excluded});
         if(error)throw error;
         if(token!==monthly.generation)return;
         clearMonthlyReview();await refreshMonthlyHistory();
         if(!data?.import_month)showMessage(el.uploadMessage,'Import response was incomplete. Check import history before retrying.','warning');
-        else showMessage(el.uploadMessage,'Monthly import complete: '+monthLabel(data.import_month)+' · +'+Number(data.ro_count_added).toLocaleString()+' RO counts. Existing part details were not changed.','success');
+        else showMessage(el.uploadMessage,'Monthly import complete: '+monthLabel(data.import_month)+' · +'+Number(data.ro_count_added).toLocaleString()+' RO counts · '+Number(data.parts_created||0).toLocaleString()+' new parts created. Existing part details were not changed.','success');
         try{await loadParts('load')}catch(_){showMessage(el.uploadMessage,'Import committed. Refresh parts to see updated totals.','warning')}
       }catch(e){
         showMessage(el.uploadMessage,'Import not confirmed: '+escapeHtml(e.message||String(e))+'. Checking history before any retry.','error');await refreshMonthlyHistory();
