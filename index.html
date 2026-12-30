@@ -485,12 +485,15 @@ body{background:var(--page-top)}.wrap{max-width:none;padding:14px 24px}body:has(
     <div class="nav-caption">Management</div>
     <button class="nav-page" data-page="manual" type="button">Add Part</button>
     <button class="nav-page" data-page="import" type="button">Import Parts</button>
-    <button id="navReview" class="nav-page" type="button">Review Queue</button>
+    <button id="navReview" class="nav-page" data-page="review" type="button">Review Queue</button>
     <div id="navHistory" class="nav-history" aria-live="polite">Monthly data: loading…</div>
   </nav>
   <main class="parts-main" id="partsMain">
     <header class="parts-header"><div><h1 id="pageHeading">Parts dashboard</h1><span id="monthlyLast" class="muted small" aria-live="polite">Checking last data update…</span></div><div class="parts-header-controls" id="partsHeaderControls"></div></header>
     <div id="globalMessage"></div>
+    <div id="partReviewIntro" class="card ui-page-hidden">
+      <div class="section-title"><div><h2>Parts awaiting review</h2><p class="muted">Parts with an unassigned manufacturer or a placeholder title. Select Edit title to fill in the verified details. Completed parts automatically leave this queue.</p></div><button id="reviewImportLink" type="button" class="secondary">Import parts</button></div>
+    </div>
     <div id="dashboardShortcuts" class="dashboard-shortcuts">
       <section class="card shortcut" id="diagramShortcut"><h2>Exploded diagrams</h2><p class="muted">Browse manufacturers, assemblies and selectable part callouts.</p><img id="shortcutDiagramArt" alt="JOST fifth-wheel diagram preview" hidden><div id="diagramShortcutButton"></div></section>
       <section class="card shortcut" id="vinShortcut"><div class="shortcut-title"><h2>VIN lookup</h2><span class="table-tag">NHTSA vPIC</span></div>
@@ -1335,6 +1338,7 @@ body{background:var(--page-top)}.wrap{max-width:none;padding:14px 24px}body:has(
     function renderActiveFilters() {
       if (!el.activeFilters) return;
       const chips = [];
+      if(monthly.reviewQueue) chips.push('<span class="filter-chip">Review Queue: incomplete parts only</span>');
       const q = el.searchInput.value.trim();
       const vehicle = [el.makeFilter.value, el.yearFilter.value].filter(Boolean).join(' / ');
       if (q) chips.push(`<span class="filter-chip">Search: ${escapeHtml(q)} <button type="button" onclick="clearSearchOnly()">×</button></span>`);
@@ -1842,7 +1846,9 @@ body{background:var(--page-top)}.wrap{max-width:none;padding:14px 24px}body:has(
 
     function renderPartsTable() {
       if (!state.filteredParts.length) {
-        el.partsTbody.innerHTML = '<tr><td colspan="10" class="muted">No parts found.</td></tr>';
+        el.partsTbody.innerHTML = monthly.reviewQueue
+          ? '<tr><td colspan="10" class="muted">No parts awaiting review match your filters.</td></tr>'
+          : '<tr><td colspan="10" class="muted">No parts found.</td></tr>';
         updateResultsMeta();
         return;
       }
@@ -2149,6 +2155,7 @@ body{background:var(--page-top)}.wrap{max-width:none;padding:14px 24px}body:has(
 
     async function fetchPartsPage() {
       const q = el.searchInput.value.trim();
+      const reviewQueue=monthly.reviewQueue;
       const sortBy = el.sortBy.value;
       const direction = el.sortDirection.value;
       const from = (state.currentPage - 1) * state.pageSize;
@@ -2163,11 +2170,19 @@ body{background:var(--page-top)}.wrap{max-width:none;padding:14px 24px}body:has(
         .range(from, to);
 
       query = applyFitmentFilter(query);
-      if (q) query = query.or(buildSearchOrClause(q));
+      if (reviewQueue) {
+        const pending='manufacturer.eq.UNASSIGNED,description.eq."Needs title review"';
+        query = query.or(q ? 'and(or('+pending+'),or('+buildSearchOrClause(q)+'))' : pending);
+      } else if (q) query = query.or(buildSearchOrClause(q));
 
       const { data, error, count } = await query;
       if (error) throw error;
 
+      if(reviewQueue!==monthly.reviewQueue)return;
+      if(reviewQueue&&state.currentPage>1&&(!data||!data.length)){
+        const lastPage=Math.max(1,Math.ceil(Number(count||0)/state.pageSize));
+        if(lastPage<state.currentPage){state.currentPage=lastPage;return fetchPartsPage();}
+      }
       state.filteredParts = data || [];
       state.allParts = state.filteredParts;
       state.totalParts = Number(count || 0);
@@ -2244,6 +2259,7 @@ body{background:var(--page-top)}.wrap{max-width:none;padding:14px 24px}body:has(
       state.lastRequestedLoadReason = reason;
       state.currentSearchText = el.searchInput.value.trim();
       const requestToken = ++state.activeSearchToken;
+      const reviewModeAtStart=monthly.reviewQueue;
       startLoadWatchdog(reason);
       const loadingMessage = reason === 'search'
         ? 'Searching parts...'
@@ -2260,7 +2276,7 @@ body{background:var(--page-top)}.wrap{max-width:none;padding:14px 24px}body:has(
 
       try {
         await fetchPartsPage();
-        if (requestToken !== state.activeSearchToken) return;
+        if (requestToken !== state.activeSearchToken||reviewModeAtStart!==monthly.reviewQueue) return;
         state.lastLoadedSearchText = state.currentSearchText;
         renderPartsTable();
         updateStats();
@@ -2285,7 +2301,7 @@ body{background:var(--page-top)}.wrap{max-width:none;padding:14px 24px}body:has(
     }
 
     // MONTHLY_IMPORT_V1 — V2: opt-in new records; no existing metadata written by import.
-    const monthly = { rows: [], groups: [], invalid: [], scanned: 0, limit: 50, file: null, period:'', history: [], historyReady:false, busy:false, generation:0, vin:null, vinRequest:0 };
+    const monthly = { rows: [], groups: [], invalid: [], scanned: 0, limit: 50, file: null, period:'', history: [], historyReady:false, busy:false, generation:0, vin:null, vinRequest:0, reviewQueue:false };
     const byId = id => document.getElementById(id);
     function monthLabel(value) {
       if (!value) return 'Unknown month';
@@ -2297,13 +2313,30 @@ body{background:var(--page-top)}.wrap{max-width:none;padding:14px 24px}body:has(
       return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0');
     }
     function showPage(page) {
+      const wasReview=monthly.reviewQueue;
+      const review=page==='review';
+      monthly.reviewQueue=review;
       const home = page === 'dashboard' || page === 'search';
-      byId('pageHeading').textContent = {dashboard:'Parts dashboard',search:'Search parts',manual:'Add part',import:'Import parts'}[page] || 'Parts dashboard';
-      const views = {searchCard:home,tableCard:home,dashboardCard:home,relatedCard:home,dashboardShortcuts:page==='dashboard',manualCard:page==='manual',monthlyImportPanel:page==='import'};
+      const results=home||review;
+      byId('pageHeading').textContent = {dashboard:'Parts dashboard',search:'Search parts',manual:'Add part',import:'Import parts',review:'Review Queue'}[page] || 'Parts dashboard';
+      const views = {searchCard:results,tableCard:results,dashboardCard:home,relatedCard:results,dashboardShortcuts:page==='dashboard',manualCard:page==='manual',monthlyImportPanel:page==='import',partReviewIntro:review};
       Object.entries(views).forEach(([id,show]) => byId(id)?.classList.toggle('ui-page-hidden',!show));
       document.querySelectorAll('[data-page]').forEach(b=>{b.classList.toggle('active',b.dataset.page===page);b.setAttribute('aria-current',b.dataset.page===page?'page':'false')});
       if (page==='manual') openSectionCard('manualCard');
       if (page==='import') refreshMonthlyHistory();
+      if(review!==wasReview){
+        state.filteredParts=[];state.allParts=[];state.totalParts=0;state.currentPage=1;
+        el.partsTbody.innerHTML='<tr><td colspan="10" class="muted">Loading parts…</td></tr>';
+        updateResultsMeta();
+      }
+      if(review){
+        el.searchInput.value='';el.makeFilter.value='';el.yearFilter.value='';refreshFitmentFilters();
+        el.sortBy.value='ro_count';el.sortDirection.value='desc';
+        requestSearch('filter',true);
+      }else if(wasReview){
+        // Leaving review restores the normal catalogue query, even if it was in flight.
+        requestSearch('filter',true);
+      }
       window.scrollTo({top:0,behavior:'smooth'});
     }
     function initializeMonthlyDashboard() {
@@ -2334,7 +2367,7 @@ body{background:var(--page-top)}.wrap{max-width:none;padding:14px 24px}body:has(
       const diagramDialog=byId('diagramDialog');
       diagramDialog.addEventListener('close',()=>{if(diagramDialog.dataset.searchRequested==='yes'){delete diagramDialog.dataset.searchRequested;showPage('search');}});
       byId('navVin').addEventListener('click',()=>{showPage('dashboard');byId('vinShortcut').scrollIntoView({behavior:'smooth',block:'center'});byId('vinInput').focus()});
-      byId('navReview').addEventListener('click',()=>{showPage('import');byId('monthlySummary').scrollIntoView({behavior:'smooth',block:'start'})});
+      byId('reviewImportLink').addEventListener('click',()=>showPage('import'));
       document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
       byId('vinDecode').addEventListener('click',decodeMonthlyVin);
       byId('vinInput').addEventListener('input',()=>{monthly.vinRequest++;monthly.vin=null;byId('vinApply').disabled=true;byId('vinDecode').disabled=false;byId('vinResult').textContent='Enter a VIN to identify the vehicle.'});
@@ -2347,7 +2380,7 @@ body{background:var(--page-top)}.wrap{max-width:none;padding:14px 24px}body:has(
       byId('monthlyRead').addEventListener('click',readMonthlyFile);
       byId('monthlyConfirm').addEventListener('change',updateMonthlyCommitButton);
       byId('monthlyCreateNew').addEventListener('change',()=>{byId('monthlyConfirm').checked=false;renderMonthlyReview()});
-      byId('monthlyNewReview').addEventListener('click',()=>{showPage('search');el.makeFilter.value='';refreshFitmentFilters();el.yearFilter.value='';el.searchInput.value='UNASSIGNED';requestSearch('search',true)});
+      byId('monthlyNewReview').addEventListener('click',()=>showPage('review'));
       byId('monthlyShowMore').addEventListener('click',()=>{monthly.limit+=50;renderMonthlyReview()});
       byId('monthlyCommit').addEventListener('click',applyMonthlyCounts);
       byId('downloadMonthlyTemplate').addEventListener('click',()=>downloadMonthlyCsv('monthly-parts-template.csv',[['Part Number','RO Count'],['EXAMPLE-PART','3']]));
