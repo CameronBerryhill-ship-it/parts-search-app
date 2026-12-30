@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shared Parts Database</title>
+  <title>Parts Search — V2.1</title>
   <script>
     (() => {
       const root = document.documentElement;
@@ -433,6 +433,14 @@
     .diagram-assembly-card strong { display:block; font-size:16px; }
     .diagram-assembly-card small { display:block; color:var(--muted); font-weight:400; font-size:13px; margin-top:6px; }
     @media(max-width:560px){.diagram-folder-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.diagram-folder-card svg{width:27px;}.diagram-folder-card{gap:7px;}.diagram-assembly-card img{width:84px;}}
+/* Parts dashboard + monthly import redesign */
+:root { --accent:#267bea; --page-top:#0d131b; --panel:#151e28; --panel-2:#273442; --surface:#111922; --surface-deep:#101720; --border:#344759; --bg:#0d131b; }
+:root[data-parts-theme="light"] { --accent:#1867ce; --page-top:#edf2f8; --panel:#fff; --panel-2:#e8eef5; --surface:#f7f9fc; --surface-deep:#f1f5f9; --border:#a7b5c5; }
+body{background:var(--page-top)}.wrap{max-width:none;padding:14px 24px}body:has(#appShell:not(.hidden)) .wrap>div.card:first-child{display:none}
+.monthly-workspace{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:95vh;gap:22px}.parts-nav{display:flex;flex-direction:column;gap:6px;position:sticky;top:10px;align-self:start;min-height:92vh;padding:12px 14px 16px 0;border-right:1px solid var(--border)}.parts-brand{font-size:21px;margin:8px 0 20px}.nav-page{text-align:left;background:transparent;color:var(--text);font-size:14px;border-radius:8px;min-height:44px}.nav-page.active{background:var(--accent);color:white}.nav-page:hover:not(.active){background:var(--panel-2)}.nav-caption{text-transform:uppercase;margin:20px 12px 6px;font-size:11px;letter-spacing:.09em;color:var(--muted)}.nav-history{margin-top:auto;padding:14px 8px;border-top:1px solid var(--border);font-size:12px;line-height:1.5;color:var(--muted)}.parts-main{min-width:0}.parts-header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:4px 0 18px;flex-wrap:wrap}.parts-header h1{font-size:30px;letter-spacing:-.025em;margin:0 0 5px}.parts-header-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.parts-header-controls button{width:auto}.parts-main .card{border-radius:10px;box-shadow:none;padding:16px;margin-bottom:14px}.parts-main button:not(.secondary):not(.danger):not(.warn):not(.jump-btn){color:white}.parts-main #searchCard{position:relative;top:auto;z-index:1;backdrop-filter:none}.parts-main #searchCard .search-topline h2{font-size:18px}.parts-main #searchCard .search-topline p{display:none}.parts-main .toolbar.toolbar-polish{grid-template-columns:minmax(220px,2fr) repeat(4,minmax(100px,1fr)) auto auto;gap:8px}.parts-main .toolbar .input-stack .small{display:none}.dashboard-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:14px}.shortcut h2{font-size:19px;margin:0 0 12px}.shortcut p{font-size:14px;line-height:1.5;margin-bottom:9px}.shortcut-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.shortcut img{width:100%;height:140px;object-fit:contain;background:#f8fafc;border-radius:6px;margin-bottom:12px}.shortcut button{width:auto}.vin-entry{display:flex;gap:8px;margin:6px 0 14px}.vin-entry input{min-width:0}.vin-entry button{flex-shrink:0}.ui-page-hidden{display:none!important}.parts-main .stats{gap:9px}.parts-main .stat{padding:10px;border-radius:8px}.parts-main .stat .big{font-size:23px}.parts-main .table-shell table{min-width:800px}.parts-main th{font-size:12px}.parts-main td{font-size:13px}.parts-main .table-shell{border-radius:8px}.parts-main .actions button{width:auto}.monthly-steps{display:flex;gap:12px;margin:18px 0 20px;flex-wrap:wrap}.monthly-steps span{flex:1;min-width:110px;padding:11px;border:1px solid var(--border);border-radius:8px;color:var(--muted);font-weight:600;font-size:14px}.monthly-steps .current{border-color:var(--accent);color:var(--text);background:var(--panel-2)}.monthly-summary{margin:18px 0}.monthly-review-table{overflow:auto;max-height:500px}.monthly-review-table table{min-width:760px}.monthly-review-table select{font-size:12px}.monthly-review-table td{vertical-align:middle}.confirm-check{display:flex;align-items:start;gap:10px;margin:20px 0;color:var(--muted);font-size:14px;line-height:1.5}.confirm-check input{width:18px;height:18px;flex-shrink:0;margin-top:2px}.monthly-history{border-top:1px solid var(--border);padding-top:17px;margin-top:22px}.monthly-history h3{margin-bottom:8px}button:disabled{opacity:.45;cursor:not-allowed}#monthlyMapping[hidden],#monthlySummary[hidden],#monthlyShowMore[hidden]{display:none!important}.parts-main .stat .muted{font-size:12px}#dashboardCard .section-title{display:none}#dashboardCard .stat{margin-bottom:0}#dashboardCard{padding:0!important;background:none;border:0;box-shadow:none}.parts-main #userLine{font-size:12px;margin:0}#monthlyImportPanel .section-title button{width:auto}
+@media(max-width:1200px){.parts-main .toolbar.toolbar-polish{grid-template-columns:repeat(3,minmax(0,1fr))}.parts-main .toolbar.toolbar-polish>div:first-child{grid-column:1/-1}}
+@media(max-width:780px){.wrap{padding:12px}.monthly-workspace{display:block}.parts-nav{position:static;min-height:0;display:flex;flex-direction:row;flex-wrap:wrap;border:0;border-bottom:1px solid var(--border);padding:0 0 10px;margin-bottom:14px;gap:5px}.parts-brand{width:100%;margin:0 0 8px}.nav-page{width:auto;font-size:12px;padding:8px;min-height:38px}.nav-caption,.nav-history{display:none}.parts-header h1{font-size:25px}.dashboard-shortcuts{grid-template-columns:1fr}.parts-main .toolbar.toolbar-polish{grid-template-columns:1fr 1fr!important}.parts-main .stats{grid-template-columns:1fr 1fr!important}.parts-header-controls{gap:6px}.parts-header-controls button{font-size:12px;padding:8px}.vin-entry{flex-wrap:wrap}.vin-entry button{width:100%}.parts-main #searchCard .search-topline{margin-bottom:8px}}
+
   </style>
 </head>
 <body>
@@ -466,6 +474,54 @@
 </div>
 
 <div id="appShell" class="hidden">
+<div id="monthlyWorkspace" class="monthly-workspace">
+  <nav class="parts-nav" aria-label="Parts Search navigation">
+    <strong class="parts-brand">▣ Parts Search</strong>
+    <button class="nav-page active" data-page="dashboard" type="button">Dashboard</button>
+    <button class="nav-page" data-page="search" type="button">Search Parts</button>
+    <button id="navDiagrams" class="nav-page" type="button">Exploded Diagrams</button>
+    <button id="navVin" class="nav-page" type="button">VIN Lookup</button>
+    <div class="nav-caption">Management</div>
+    <button class="nav-page" data-page="manual" type="button">Add Part</button>
+    <button class="nav-page" data-page="import" type="button">Import Parts</button>
+    <button id="navReview" class="nav-page" data-page="review" type="button">Review Queue</button>
+    <div id="navHistory" class="nav-history" aria-live="polite">Monthly data: loading…</div>
+  </nav>
+  <main class="parts-main" id="partsMain">
+    <header class="parts-header"><div><h1 id="pageHeading">Parts dashboard</h1><span id="monthlyLast" class="muted small" aria-live="polite">Checking last data update…</span></div><div class="parts-header-controls" id="partsHeaderControls"></div></header>
+    <div id="globalMessage"></div>
+    <div id="partReviewIntro" class="card ui-page-hidden">
+      <div class="section-title"><div><h2>Parts awaiting review</h2><p class="muted">Parts with an unassigned manufacturer or a placeholder title. Select Edit title to fill in the verified details. Completed parts automatically leave this queue.</p></div><button id="reviewImportLink" type="button" class="secondary">Import parts</button></div>
+    </div>
+    <div id="dashboardShortcuts" class="dashboard-shortcuts">
+      <section class="card shortcut" id="diagramShortcut"><h2>Exploded diagrams</h2><p class="muted">Browse manufacturers, assemblies and selectable part callouts.</p><img id="shortcutDiagramArt" alt="JOST fifth-wheel diagram preview" hidden><div id="diagramShortcutButton"></div></section>
+      <section class="card shortcut" id="vinShortcut"><div class="shortcut-title"><h2>VIN lookup</h2><span class="table-tag">NHTSA vPIC</span></div>
+      <label for="vinInput">Vehicle identification number</label><div class="vin-entry"><input id="vinInput" maxlength="17" placeholder="Enter 17-character VIN" autocomplete="off" spellcheck="false"><button id="vinDecode" type="button">Decode VIN</button></div>
+      <p id="vinResult" class="muted" role="status">Enter a VIN to identify the vehicle.</p><button id="vinApply" class="secondary" type="button" disabled>Apply vehicle filters</button>
+      <p class="muted small">Basic vehicle details only, not verified OEM parts fitment.</p></section>
+    </div>
+    <div id="monthlyImportPanel" class="card ui-page-hidden" aria-labelledby="monthlyTitle">
+      <div class="section-title"><div><h2 id="monthlyTitle">Monthly RO count import</h2><p class="muted">Add usage for one reporting month. Existing part details are protected; new parts can be created after review.</p></div><button class="secondary" id="downloadMonthlyTemplate" type="button">Download template</button></div>
+      <div class="monthly-steps" id="monthlySteps"><span class="current">1 · Upload</span><span>2 · Map &amp; scan</span><span>3 · Review &amp; import</span></div>
+      <div class="grid grid-2"><div><label for="monthlyPeriod">Reporting month</label><input id="monthlyPeriod" type="month" required><p class="small muted">Use a file containing only usage during this month.</p></div><div id="monthlyFileSlot"></div></div>
+      <div class="actions"><button id="monthlyRead" type="button">Read file</button></div>
+      <div id="monthlyMapping" hidden><h3>Column mapping</h3><div class="grid grid-2"><div><label for="monthlyPnColumn">Part number</label><select id="monthlyPnColumn"></select></div><div><label for="monthlyCountColumn">RO count</label><select id="monthlyCountColumn"></select></div></div><p class="muted small">Other columns are ignored. Keep original part numbers formatted as text.</p><div id="monthlyScanSlot"></div></div>
+      <div id="monthlySummary" hidden>
+      <div class="stats monthly-summary"><div class="stat"><div class="muted">Ready</div><div class="big" id="monthlyReady">0</div></div><div class="stat"><div class="muted">Needs review</div><div class="big" id="monthlyAmbiguous">0</div></div><div class="stat"><div class="muted">New candidates</div><div class="big" id="monthlyNew">0</div></div><div class="stat"><div class="muted">Invalid / zero</div><div class="big" id="monthlyInvalid">0</div></div></div>
+      <div class="card" style="margin:12px 0;padding:14px">
+        <label class="confirm-check"><input id="monthlyCreateNew" type="checkbox"> <strong>Create new parts from unmatched part numbers</strong></label>
+        <p class="small muted" style="margin:6px 0 0">Off by default. New records use only the part number and monthly count; title and manufacturer are marked for review. Conflicting numbers are excluded. Uncheck individual new parts to skip them.</p>
+      </div>
+      <p id="monthlyReviewMessage" role="status" class="muted" aria-live="polite"></p>
+      <div class="table-shell monthly-review-table"><table><thead><tr><th>Part number</th><th>Current count</th><th>Monthly count</th><th>New total</th><th>Match / action</th></tr></thead><tbody id="monthlyReviewTbody"></tbody></table></div>
+      <div class="actions"><button id="monthlyShowMore" class="secondary" type="button" hidden>Show more</button><button id="monthlyDownloadIssues" class="secondary" type="button">Export unresolved rows</button></div>
+      <label class="confirm-check"><input id="monthlyConfirm" type="checkbox"> I confirm the file covers only this month. Only the matched parts and selected new parts will be imported; unresolved or invalid rows will be excluded. This month can only be imported once.</label>
+      <div class="actions"><button id="monthlyCommit" type="button" disabled>Apply monthly RO counts</button></div></div>
+      <section class="monthly-history"><div class="section-title"><h3>Import history</h3><button id="monthlyNewReview" class="secondary" type="button">Review new part titles</button></div><div id="monthlyHistory" class="muted small">Loading…</div></section>
+    </div>
+  </main>
+</div>
+
   <div id="dashboardCard" class="card">
     <div class="section-title">
       <div>
@@ -821,6 +877,7 @@
   <form id="partTitleForm">
     <label for="partTitleInput">Part title / description</label>
     <textarea id="partTitleInput" rows="3" required></textarea>
+    <div id="newPartManufacturerField" hidden><label for="newPartManufacturer">Manufacturer (optional)</label><input id="newPartManufacturer" maxlength="120" placeholder="Assign manufacturer when known"><p class="muted small">Leave blank until the manufacturer is verified.</p></div>
     <p class="muted small">Future imports retain this title and add RO counts to the existing part number and manufacturer.</p>
     <p id="partTitleStatus" role="status" aria-live="polite"></p>
     <div class="part-actions"><button type="submit" id="savePartTitle">Save title</button><button type="button" id="cancelPartTitle" class="secondary">Cancel</button></div>
@@ -1034,12 +1091,14 @@
         }
         current += char;
       }
+      if (inQuotes) throw new Error('Unclosed quoted CSV field.');
       if (current.length || row.length) {
         row.push(current);
         if (row.some(cell => String(cell).trim() !== '')) rows.push(row);
       }
       if (!rows.length) return [];
       const headers = rows[0].map(h => String(h).trim());
+      if (new Set(headers.filter(Boolean).map(h=>h.toUpperCase())).size !== headers.filter(Boolean).length) throw new Error('Duplicate column headings. Rename duplicates before importing.');
       return rows.slice(1).map(cols => {
         const obj = {};
         headers.forEach((header, index) => { obj[header] = (cols[index] ?? '').trim(); });
@@ -1076,6 +1135,7 @@
           defval: ''
         });
         const headers = (headerRows[0] || []).map(value => String(value ?? '').trim());
+        if (new Set(headers.filter(Boolean).map(h=>h.toUpperCase())).size !== headers.filter(Boolean).length) throw new Error('Duplicate column headings. Rename duplicates before importing.');
         const totalDataRows = Math.max(0, range.e.r - range.s.r);
         if (!headers.length || totalDataRows === 0) return [];
 
@@ -1087,6 +1147,7 @@
             header: headers,
             range: { s: { r: start, c: range.s.c }, e: { r: end, c: range.e.c } },
             blankrows: false,
+            raw: false,
             defval: ''
           }).map(row => {
             const cleaned = {};
@@ -1276,6 +1337,7 @@
     function renderActiveFilters() {
       if (!el.activeFilters) return;
       const chips = [];
+      if(monthly.reviewQueue) chips.push('<span class="filter-chip">Review Queue: incomplete parts only</span>');
       const q = el.searchInput.value.trim();
       const vehicle = [el.makeFilter.value, el.yearFilter.value].filter(Boolean).join(' / ');
       if (q) chips.push(`<span class="filter-chip">Search: ${escapeHtml(q)} <button type="button" onclick="clearSearchOnly()">×</button></span>`);
@@ -1382,6 +1444,7 @@
       let lookupRequest = 0;
       const openPartInSearch = number => {
         dialog.close();
+        showPage('search');
         el.makeFilter.value = '';
         el.yearFilter.value = '';
         refreshFitmentFilters();
@@ -1734,7 +1797,7 @@
       const status = document.getElementById('partTitleStatus');
       const save = document.getElementById('savePartTitle');
       const cancel = document.getElementById('cancelPartTitle');
-      let id = null, busy = false;
+      let id = null, busy = false, unassigned=false;
       el.partsTbody.addEventListener('click', event => {
         const button = event.target.closest('[data-edit-title-part-id]');
         if (!button || busy) return;
@@ -1743,6 +1806,8 @@
         id = part.id;
         document.getElementById('partTitleIdentity').textContent = [part.part_number_original,part.manufacturer].filter(Boolean).join(' · ');
         input.value = part.description || '';
+        unassigned=part.manufacturer==='UNASSIGNED';document.getElementById('newPartManufacturerField').hidden=!unassigned;
+        document.getElementById('newPartManufacturer').value='';
         status.textContent = '';
         dialog.showModal();
         input.focus();
@@ -1754,13 +1819,17 @@
         if (busy || !id) return;
         const description = input.value.trim();
         if (!description) { status.textContent = 'Enter a title.'; return; }
-        busy = save.disabled = cancel.disabled = input.disabled = true;
+        busy = save.disabled = cancel.disabled = input.disabled = document.getElementById('newPartManufacturer').disabled = true;
         status.textContent = 'Saving…';
         try {
-          const {data,error} = await state.supabase.from('parts').update({description}).eq('id',id).select('id,description').single();
+          const manufacturer=unassigned?normalizeManufacturer(document.getElementById('newPartManufacturer').value):'';
+          const payload=manufacturer&&manufacturer!=='UNASSIGNED'?{description,manufacturer}:{description};
+          let q=state.supabase.from('parts').update(payload).eq('id',id);
+          if(unassigned)q=q.eq('manufacturer','UNASSIGNED');
+          const {data,error}=await q.select('id,description,manufacturer').single();
           if (error || !data) throw error || new Error('No part was updated.');
           for (const part of [...state.allParts,...state.filteredParts]) {
-            if (part.id === id) part.description = data.description;
+            if (part.id === id) {part.description=data.description;part.manufacturer=data.manufacturer;}
           }
           renderPartsTable();
           dialog.close();
@@ -1769,14 +1838,16 @@
           status.textContent = 'Could not complete title update: ' + (error.message || String(error));
           if (!dialog.open) console.warn(status.textContent);
         } finally {
-          busy = save.disabled = cancel.disabled = input.disabled = false;
+          busy = save.disabled = cancel.disabled = input.disabled = document.getElementById('newPartManufacturer').disabled = false;
         }
       });
     }
 
     function renderPartsTable() {
       if (!state.filteredParts.length) {
-        el.partsTbody.innerHTML = '<tr><td colspan="10" class="muted">No parts found.</td></tr>';
+        el.partsTbody.innerHTML = monthly.reviewQueue
+          ? '<tr><td colspan="10" class="muted">No parts awaiting review match your filters.</td></tr>'
+          : '<tr><td colspan="10" class="muted">No parts found.</td></tr>';
         updateResultsMeta();
         return;
       }
@@ -1799,6 +1870,7 @@
           <td><div class="note-preview" title="${escapeHtml(part.notes || '')}">${escapeHtml(part.notes || '')}</div></td>
           <td>
             <div class="part-actions">
+              <button type="button" class="secondary small" data-copy-number="${escapeHtml(part.part_number_original)}">Copy</button>
               <button type="button" class="secondary small" data-edit-title-part-id="${escapeHtml(part.id)}">Edit title</button>
               <button type="button" class="secondary small" onclick="manageRelatedPart('${part.id}')">Related</button>
             </div>
@@ -2082,6 +2154,7 @@
 
     async function fetchPartsPage() {
       const q = el.searchInput.value.trim();
+      const reviewQueue=monthly.reviewQueue;
       const sortBy = el.sortBy.value;
       const direction = el.sortDirection.value;
       const from = (state.currentPage - 1) * state.pageSize;
@@ -2096,11 +2169,19 @@
         .range(from, to);
 
       query = applyFitmentFilter(query);
-      if (q) query = query.or(buildSearchOrClause(q));
+      if (reviewQueue) {
+        const pending='manufacturer.eq.UNASSIGNED,description.eq."Needs title review"';
+        query = query.or(q ? 'and(or('+pending+'),or('+buildSearchOrClause(q)+'))' : pending);
+      } else if (q) query = query.or(buildSearchOrClause(q));
 
       const { data, error, count } = await query;
       if (error) throw error;
 
+      if(reviewQueue!==monthly.reviewQueue)return;
+      if(reviewQueue&&state.currentPage>1&&(!data||!data.length)){
+        const lastPage=Math.max(1,Math.ceil(Number(count||0)/state.pageSize));
+        if(lastPage<state.currentPage){state.currentPage=lastPage;return fetchPartsPage();}
+      }
       state.filteredParts = data || [];
       state.allParts = state.filteredParts;
       state.totalParts = Number(count || 0);
@@ -2177,6 +2258,7 @@
       state.lastRequestedLoadReason = reason;
       state.currentSearchText = el.searchInput.value.trim();
       const requestToken = ++state.activeSearchToken;
+      const reviewModeAtStart=monthly.reviewQueue;
       startLoadWatchdog(reason);
       const loadingMessage = reason === 'search'
         ? 'Searching parts...'
@@ -2193,7 +2275,7 @@
 
       try {
         await fetchPartsPage();
-        if (requestToken !== state.activeSearchToken) return;
+        if (requestToken !== state.activeSearchToken||reviewModeAtStart!==monthly.reviewQueue) return;
         state.lastLoadedSearchText = state.currentSearchText;
         renderPartsTable();
         updateStats();
@@ -2217,378 +2299,295 @@
       }
     }
 
-    function resetReview() {
-
-      state.review = { rowsScanned: 0, newParts: [], exactDuplicates: [], possibleDuplicates: [] };
-      state.reviewVisible = { newParts: REVIEW_PAGE_SIZE, exactDuplicates: REVIEW_PAGE_SIZE, possibleDuplicates: REVIEW_PAGE_SIZE };
-      el.reviewCard.classList.add('hidden');
-      el.reviewList.innerHTML = '';
-      updateStats();
+    // MONTHLY_IMPORT_V1 — V2: opt-in new records; no existing metadata written by import.
+    const monthly = { rows: [], groups: [], invalid: [], scanned: 0, limit: 50, file: null, period:'', history: [], historyReady:false, busy:false, generation:0, vin:null, vinRequest:0, reviewQueue:false };
+    const byId = id => document.getElementById(id);
+    function monthLabel(value) {
+      if (!value) return 'Unknown month';
+      const date = new Date(String(value).slice(0,7) + '-01T12:00:00Z');
+      return Number.isNaN(date.getTime()) ? String(value) : date.toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'});
     }
-
-    function renderReviewSection(title, type, badgeClass, items, itemRenderer) {
-      const activeItems = items.filter(x => !x.skip);
-      if (!activeItems.length) return '';
-
-      const visibleCount = state.reviewVisible[type] || REVIEW_PAGE_SIZE;
-      const visibleItems = activeItems.slice(0, visibleCount);
-      let html = `<h3>${title}</h3>`;
-      visibleItems.forEach((item, index) => {
-        const realIndex = items.indexOf(item);
-        html += itemRenderer(item, realIndex, badgeClass);
+    function localMonth(offset=0) {
+      const date = new Date(); date.setDate(1); date.setMonth(date.getMonth()+offset);
+      return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0');
+    }
+    function showPage(page) {
+      const wasReview=monthly.reviewQueue;
+      const review=page==='review';
+      monthly.reviewQueue=review;
+      const home = page === 'dashboard' || page === 'search';
+      const results=home||review;
+      byId('pageHeading').textContent = {dashboard:'Parts dashboard',search:'Search parts',manual:'Add part',import:'Import parts',review:'Review Queue'}[page] || 'Parts dashboard';
+      const views = {searchCard:results,tableCard:results,dashboardCard:home,relatedCard:results,dashboardShortcuts:page==='dashboard',manualCard:page==='manual',monthlyImportPanel:page==='import',partReviewIntro:review};
+      Object.entries(views).forEach(([id,show]) => byId(id)?.classList.toggle('ui-page-hidden',!show));
+      document.querySelectorAll('[data-page]').forEach(b=>{b.classList.toggle('active',b.dataset.page===page);b.setAttribute('aria-current',b.dataset.page===page?'page':'false')});
+      if (page==='manual') openSectionCard('manualCard');
+      if (page==='import') refreshMonthlyHistory();
+      if(review!==wasReview){
+        state.filteredParts=[];state.allParts=[];state.totalParts=0;state.currentPage=1;
+        el.partsTbody.innerHTML='<tr><td colspan="10" class="muted">Loading parts…</td></tr>';
+        updateResultsMeta();
+      }
+      if(review){
+        el.searchInput.value='';el.makeFilter.value='';el.yearFilter.value='';refreshFitmentFilters();
+        el.sortBy.value='ro_count';el.sortDirection.value='desc';
+        requestSearch('filter',true);
+      }else if(wasReview){
+        // Leaving review restores the normal catalogue query, even if it was in flight.
+        requestSearch('filter',true);
+      }
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    function initializeMonthlyDashboard() {
+      const main=byId('partsMain'), hero=document.querySelector('.hero-bar'), dialogButton=byId('openDiagrams');
+      if(!main || !hero || !dialogButton) throw new Error('Dashboard structure does not match expected source.');
+      // Move, rather than recreate, the original cards and controls so IDs/listeners stay intact.
+      byId('diagramShortcutButton').append(dialogButton);dialogButton.classList.remove('jump-btn');dialogButton.textContent='Browse diagrams';
+      const img=byId('shortcutDiagramArt');
+      if (typeof fifthWheelImages !== 'undefined' && fifthWheelImages.top) {img.src=fifthWheelImages.top;img.hidden=false;}
+      const head=byId('partsHeaderControls');head.append(byId('themeToggle'),el.refreshBtn,el.logoutBtn);
+      byId('globalMessage').append(el.uploadMessage);
+      const fileSlot=byId('monthlyFileSlot'), fileParent=el.partsFile.parentElement;
+      fileSlot.append(fileParent);
+      byId('monthlyScanSlot').append(el.scanUploadBtn);
+      el.scanUploadBtn.textContent='Scan counts';
+      byId('monthlyImportPanel').insertBefore(el.scanProgressWrap,byId('monthlyMapping'));
+      const search=byId('searchCard'), stats=byId('dashboardCard'), table=byId('tableCard'), shortcuts=byId('dashboardShortcuts');
+      main.insertBefore(search,shortcuts);
+      main.insertBefore(stats,shortcuts);
+      // Original upload / legacy review cards are retained in DOM but isolated and disabled.
+      el.reviewCard.classList.add('hidden','ui-page-hidden');byId('uploadCard').classList.add('hidden','ui-page-hidden');
+      main.append(table,byId('relatedCard'),byId('manualCard'));
+      hero.classList.add('hidden');
+      if(el.uploadMessage.parentElement!==byId('globalMessage')) throw new Error('Message area not initialized.');
+      const searchButton=document.createElement('button');searchButton.type='button';searchButton.textContent='Search';searchButton.id='dashboardSearchButton';searchButton.addEventListener('click',()=>requestSearch('search',true));el.searchInput.parentElement.append(searchButton);
+      byId('navDiagrams').addEventListener('click',()=>dialogButton.click());
+      // Diagram "search stored number" must also navigate back from management pages.
+      const diagramDialog=byId('diagramDialog');
+      diagramDialog.addEventListener('close',()=>{if(diagramDialog.dataset.searchRequested==='yes'){delete diagramDialog.dataset.searchRequested;showPage('search');}});
+      byId('navVin').addEventListener('click',()=>{showPage('dashboard');byId('vinShortcut').scrollIntoView({behavior:'smooth',block:'center'});byId('vinInput').focus()});
+      byId('reviewImportLink').addEventListener('click',()=>showPage('import'));
+      document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+      byId('vinDecode').addEventListener('click',decodeMonthlyVin);
+      byId('vinInput').addEventListener('input',()=>{monthly.vinRequest++;monthly.vin=null;byId('vinApply').disabled=true;byId('vinDecode').disabled=false;byId('vinResult').textContent='Enter a VIN to identify the vehicle.'});
+      byId('vinInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();decodeMonthlyVin()}});
+      byId('vinApply').addEventListener('click',applyMonthlyVinFilters);
+      byId('monthlyPeriod').max=localMonth();byId('monthlyPeriod').value=localMonth(-1);
+      byId('monthlyPeriod').addEventListener('change',()=>{monthly.generation++;clearMonthlyReview();updateMonthlyCommitButton()});
+      el.partsFile.addEventListener('change',()=>{monthly.generation++;monthly.rows=[];monthly.file=null;byId('monthlyMapping').hidden=true;clearMonthlyReview()});
+      [byId('monthlyPnColumn'),byId('monthlyCountColumn')].forEach(s=>s.addEventListener('change',()=>{monthly.generation++;clearMonthlyReview()}));
+      byId('monthlyRead').addEventListener('click',readMonthlyFile);
+      byId('monthlyConfirm').addEventListener('change',updateMonthlyCommitButton);
+      byId('monthlyCreateNew').addEventListener('change',()=>{byId('monthlyConfirm').checked=false;renderMonthlyReview()});
+      byId('monthlyNewReview').addEventListener('click',()=>showPage('review'));
+      byId('monthlyShowMore').addEventListener('click',()=>{monthly.limit+=50;renderMonthlyReview()});
+      byId('monthlyCommit').addEventListener('click',applyMonthlyCounts);
+      byId('downloadMonthlyTemplate').addEventListener('click',()=>downloadMonthlyCsv('monthly-parts-template.csv',[['Part Number','RO Count'],['EXAMPLE-PART','3']]));
+      byId('monthlyDownloadIssues').addEventListener('click',()=>{const creates=new Set(monthlyPlan().create);downloadMonthlyCsv('monthly-import-unresolved.csv',[['Part Number','RO Count','Issue'],...monthly.groups.filter(g=>!g.target&&!creates.has(g)).map(g=>[g.pn,g.increment,g.candidates.length?'Select matching record':g.newConflict?'Conflicting normalized numbers in file':'New part not selected']),...monthly.invalid.map(x=>[x.pn,x.raw,x.reason])])});
+      // copy current search results with existing photos, titles, links intact.
+      el.partsTbody.addEventListener('click',async(e)=>{
+        const b=e.target.closest('[data-copy-number]');if(!b)return;
+        try{await navigator.clipboard.writeText(b.dataset.copyNumber);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)}catch(_){showMessage(el.uploadMessage,'Copy unavailable. Select the part number manually.','warning')}
       });
-
-      if (activeItems.length > visibleCount) {
-        html += `<div class="actions"><button type="button" class="secondary" onclick="showMoreReview('${type}')">Show More (${activeItems.length - visibleCount} remaining)</button></div>`;
+      showPage('dashboard');
+    }
+    async function decodeMonthlyVin() {
+      const vin=byId('vinInput').value.trim().toUpperCase(), request=++monthly.vinRequest;
+      monthly.vin=null;byId('vinApply').disabled=true;
+      if(!/^[A-HJ-NPR-Z0-9]{17}$/.test(vin)){byId('vinResult').textContent='Enter a valid 17-character VIN (no I, O or Q).';return}
+      byId('vinDecode').disabled=true;byId('vinResult').textContent='Decoding with NHTSA…';
+      const controller=new AbortController(), timeout=setTimeout(()=>controller.abort(),15000);
+      try{
+        const res=await fetch('https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/'+encodeURIComponent(vin)+'?format=json',{signal:controller.signal,credentials:'omit'});
+        if(!res.ok)throw new Error('VIN service returned '+res.status);
+        const data=await res.json(), value=data.Results?.[0];
+        if(request!==monthly.vinRequest)return;
+        if(!value?.Make||!value?.ModelYear)throw new Error('NHTSA did not return make and model year.');
+        // Errors 0 = clean decode. Nonzero codes may still contain data; do not silently apply.
+        const clean=String(value.ErrorCode??'').split(',').every(x=>x.trim()==='0');
+        monthly.vin={make:String(value.Make),year:String(value.ModelYear),clean};
+        byId('vinResult').textContent=[value.ModelYear,value.Make,value.Model,value.VehicleType,value.FuelTypePrimary,value.EngineModel].filter(Boolean).join(' · ')+(clean?'':' · NHTSA reports a VIN decode warning; verify the vehicle manually.');
+        byId('vinApply').disabled=!clean;
+      }catch(err){if(request===monthly.vinRequest)byId('vinResult').textContent='VIN lookup unavailable: '+err.message+'. You can still search by make and year.'}
+      finally{clearTimeout(timeout);if(request===monthly.vinRequest)byId('vinDecode').disabled=false}
+    }
+    function applyMonthlyVinFilters(){
+      const v=monthly.vin;if(!v?.clean)return;
+      const norm=s=>String(s).toUpperCase().replace(/[^A-Z0-9]/g,'');
+      const raw=norm(v.make);
+      const match=[...el.makeFilter.options].find(o=>o.value&&[o.value,...(makeAliases[o.value]||[])].some(x=>norm(x)===raw));
+      if(!match){byId('vinResult').textContent+=' · Make is not in your configured filters. Select manually.';return}
+      const previousMake=el.makeFilter.value,previousYear=el.yearFilter.value;
+      el.makeFilter.value=match.value;refreshFitmentFilters();
+      if(![...el.yearFilter.options].some(o=>o.value===v.year)){
+        el.makeFilter.value=previousMake;refreshFitmentFilters();el.yearFilter.value=previousYear;
+        byId('vinResult').textContent+=' · Model year is not available in your current catalog. No filters changed.';return
       }
-      return html;
+      el.yearFilter.value=v.year;requestSearch('filter',true);byId('vinResult').textContent+=' · Vehicle filters applied.';
     }
-
-    function renderReview() {
-      el.reviewCard.classList.remove('hidden');
-      openSectionCard('reviewCard');
-      el.reviewNew.textContent = state.review.newParts.filter(x => !x.skip).length;
-      el.reviewExact.textContent = state.review.exactDuplicates.filter(x => !x.skip).length;
-      el.reviewPossible.textContent = state.review.possibleDuplicates.filter(x => !x.skip).length;
-      el.reviewRows.textContent = state.review.rowsScanned;
-
-      let html = '';
-      html += renderReviewSection('Exact Duplicates', 'exactDuplicates', 'red', state.review.exactDuplicates, (item, index) => `
-        <div class="review-item">
-          <span class="pill red">Exact Duplicate</span>
-          <div class="review-grid" style="margin-top:10px;">
-            <div>
-              <h4>Uploaded</h4>
-              <p><strong>Part #:</strong> ${escapeHtml(item.uploaded.part_number_original)}</p>
-              <p><strong>Description:</strong> ${escapeHtml(item.uploaded.description)}</p>
-              <p><strong>Manufacturer:</strong> ${escapeHtml(item.uploaded.manufacturer)}</p>
-              <p><strong>Truck / Model:</strong> ${escapeHtml(item.uploaded.vehicle || '')}</p>
-              <p><strong>RO Count:</strong> ${escapeHtml(item.uploaded.ro_count)}</p>
-            </div>
-            <div>
-              <h4>Existing</h4>
-              <p><strong>Part #:</strong> ${escapeHtml(item.existing.part_number_original)}</p>
-              <p><strong>Description:</strong> ${escapeHtml(item.existing.description || '')}</p>
-              <p><strong>Manufacturer:</strong> ${escapeHtml(item.existing.manufacturer || '')}</p>
-              <p><strong>Truck / Model:</strong> ${escapeHtml(normalizeVehicleDisplay(item.existing))}</p>
-              <p><strong>RO Count:</strong> ${escapeHtml(item.existing.ro_count || 0)}</p>
-            </div>
-          </div>
-          <div class="actions">
-            <button type="button" onclick="mergeExact(${index})">Merge Into Existing</button>
-            <button type="button" class="secondary" onclick="skipExact(${index})">Skip</button>
-          </div>
-        </div>`);
-
-      html += renderReviewSection('Possible Duplicates', 'possibleDuplicates', 'orange', state.review.possibleDuplicates, (item, index) => `
-        <div class="review-item">
-          <span class="pill orange">Possible Duplicate</span>
-          <div class="review-grid" style="margin-top:10px;">
-            <div>
-              <h4>Uploaded</h4>
-              <p><strong>Part #:</strong> ${escapeHtml(item.uploaded.part_number_original)}</p>
-              <p><strong>Normalized:</strong> ${escapeHtml(item.uploaded.part_number_normalized)}</p>
-              <p><strong>Description:</strong> ${escapeHtml(item.uploaded.description)}</p>
-              <p><strong>Manufacturer:</strong> ${escapeHtml(item.uploaded.manufacturer)}</p>
-              <p><strong>Truck / Model:</strong> ${escapeHtml(item.uploaded.vehicle || '')}</p>
-              <p><strong>RO Count:</strong> ${escapeHtml(item.uploaded.ro_count)}</p>
-            </div>
-            <div>
-              <h4>Existing</h4>
-              <p><strong>Part #:</strong> ${escapeHtml(item.existing.part_number_original)}</p>
-              <p><strong>Normalized:</strong> ${escapeHtml(item.existing.part_number_normalized)}</p>
-              <p><strong>Description:</strong> ${escapeHtml(item.existing.description || '')}</p>
-              <p><strong>Manufacturer:</strong> ${escapeHtml(item.existing.manufacturer || '')}</p>
-              <p><strong>Truck / Model:</strong> ${escapeHtml(normalizeVehicleDisplay(item.existing))}</p>
-              <p><strong>RO Count:</strong> ${escapeHtml(item.existing.ro_count || 0)}</p>
-            </div>
-          </div>
-          <div class="actions">
-            <button type="button" onclick="mergePossible(${index})">Merge Into Existing</button>
-            <button type="button" class="warn" onclick="keepSeparate(${index})">Keep Separate and Add New</button>
-            <button type="button" class="secondary" onclick="skipPossible(${index})">Skip</button>
-          </div>
-        </div>`);
-
-      html += renderReviewSection('New Parts Ready to Import', 'newParts', 'green', state.review.newParts, (item) => `
-        <div class="review-item">
-          <span class="pill green">New Part</span>
-          <div style="margin-top:10px;">
-            <p><strong>Part #:</strong> ${escapeHtml(item.part_number_original)}</p>
-            <p><strong>Description:</strong> ${escapeHtml(item.description)}</p>
-            <p><strong>Manufacturer:</strong> ${escapeHtml(item.manufacturer)}</p>
-            <p><strong>Truck / Model:</strong> ${escapeHtml(item.vehicle || '')}</p>
-            <p><strong>RO Count:</strong> ${escapeHtml(item.ro_count)}</p>
-          </div>
-        </div>`);
-
-      if (!html) html = '<div class="notice success">Nothing left to review.</div>';
-      el.reviewList.innerHTML = html;
-      updateStats();
+    function downloadMonthlyCsv(name,rows){
+      // Quote and neutralize formula-leading values for CSV opened in Excel.
+      const csv=rows.map(r=>r.map(v=>{let x=String(v??'');if(/^[=+\-@]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"'}).join(',')).join('\r\n');
+      const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),500);
     }
-
-
-    function inferSourceProfile(fileName, rows) {
-      const name = String(fileName || '').toLowerCase();
-      const headers = rows?.length ? Object.keys(rows[0]).map(h => String(h).trim()) : [];
-      const headerSet = new Set(headers);
-
-      if (headerSet.has('ITEM_ID') && headerSet.has('ITEM_DESC')) {
-        return { type: 'paccar_price_tape', fileName: name };
-      }
-
-      if (headerSet.has('Part_Number') && headerSet.has('Part_Name') && headerSet.has('Vehicle Type')) {
-        return { type: 'freightliner_corcentric', fileName: name };
-      }
-
-      if (headerSet.has('PARTNUMBER') && headerSet.has('LINEDESC')) {
-        return { type: 'middle_mile', fileName: name };
-      }
-
-      return { type: 'generic', fileName: name };
+    function resetReview(){monthly.generation++;monthly.rows=[];monthly.file=null;monthly.history=[];monthly.historyReady=false;clearMonthlyReview();byId('monthlyMapping').hidden=true;if(el.partsFile)el.partsFile.value=''; el.reviewCard.classList.add('hidden');}
+    function setMonthlyStep(index){[...byId('monthlySteps').children].forEach((node,i)=>{node.classList.toggle('current',i===index);node.setAttribute('aria-current',i===index?'step':'false')})}
+    function clearMonthlyReview(){
+      monthly.groups=[];monthly.invalid=[];monthly.scanned=0;monthly.period='';monthly.limit=50;byId('monthlySummary').hidden=true;byId('monthlyConfirm').checked=false;byId('monthlyCreateNew').checked=false;
+      state.review={rowsScanned:0,newParts:[],exactDuplicates:[],possibleDuplicates:[]};setMonthlyStep(monthly.rows.length?1:0);updateStats();updateMonthlyCommitButton();
     }
-
-    function normalizeVehicleLabel(value) {
-      const v = String(value || '').trim();
-      if (!v) return '';
-      const upper = v.toUpperCase();
-      const map = {
-        FRGHT: 'Freightliner',
-        FREIGHTLINER: 'Freightliner',
-        PACCAR: 'Paccar',
-        KW: 'Kenworth',
-        KENWORTH: 'Kenworth',
-        PTRB: 'Peterbilt',
-        PETERBILT: 'Peterbilt',
-        VOLVO: 'Volvo'
-      };
-      return map[upper] || v;
+    function setMonthlyBusy(on){
+      monthly.busy=on;[el.partsFile,byId('monthlyPeriod'),byId('monthlyRead'),el.scanUploadBtn,byId('monthlyPnColumn'),byId('monthlyCountColumn'),byId('monthlyConfirm'),byId('monthlyCreateNew')].forEach(x=>x.disabled=on);
+      byId('monthlyReviewTbody').querySelectorAll('select,input').forEach(s=>s.disabled=on);updateMonthlyCommitButton();
     }
-
-    function appendPricingToNotes(baseNotes, pieces) {
-      return appendNotePieces([baseNotes, ...pieces.filter(Boolean)]);
-    }
-
-    function buildPayloadFromRow(row, sourceProfile = { type: 'generic', fileName: '' }) {
-      if (sourceProfile.type === 'paccar_price_tape') {
-        const original = readRowValue(row, ['ITEM_ID']);
-        if (!original) return null;
-        const description = readRowValue(row, ['ITEM_DESC']);
-        const vehicle = normalizeVehicleLabel(readRowValue(row, ['FLTID'])) || 'Paccar';
-        const listPrice = readRowValue(row, ['LISTPRICE']);
-        const fleetPrice = readRowValue(row, ['PRICE']);
-        const vmrs = readRowValue(row, ['VMRS_ID']);
-        const core = readRowValue(row, ['CORE_IND']);
-        const itemClass = readRowValue(row, ['ITEM_CLS']);
-        return {
-          part_number_original: original,
-          part_number_normalized: normalizePartNumber(original),
-          description,
-          manufacturer: 'PACCAR',
-          vehicle,
-          ro_count: 0,
-          notes: appendPricingToNotes('', [
-            itemClass ? `Item Class: ${itemClass}` : '',
-            listPrice ? `List Price: ${listPrice}` : '',
-            fleetPrice ? `Price: ${fleetPrice}` : '',
-            core ? `Core: ${core}` : '',
-            vmrs ? `VMRS: ${vmrs}` : ''
-          ]),
-          uploaded_by: state.user?.id || null,
-          related_parts: ''
-        };
-      }
-
-      if (sourceProfile.type === 'freightliner_corcentric') {
-        const original = readRowValue(row, ['Part_Number']);
-        if (!original) return null;
-        const description = readRowValue(row, ['Part_Name']);
-        const vehicle = normalizeVehicleLabel(readRowValue(row, ['Vehicle Type'])) || 'Freightliner';
-        const unit = readRowValue(row, ['Unit_of_measure']);
-        const vmrs = readRowValue(row, ['VMRS_code']);
-        const core = readRowValue(row, ['core']);
-        const list2 = readRowValue(row, ['list2']);
-        const fleet2 = readRowValue(row, ['fleet2']);
-        const rflw2 = readRowValue(row, ['RFLW2']);
-        const partsCost = readRowValue(row, ['Parts Cost']);
-        return {
-          part_number_original: original,
-          part_number_normalized: normalizePartNumber(original),
-          description,
-          manufacturer: 'FREIGHTLINER',
-          vehicle,
-          ro_count: 0,
-          notes: appendPricingToNotes('', [
-            unit ? `UOM: ${unit}` : '',
-            vmrs ? `VMRS: ${vmrs}` : '',
-            core ? `Core: ${core}` : '',
-            list2 ? `List: ${list2}` : '',
-            fleet2 ? `Fleet: ${fleet2}` : '',
-            rflw2 ? `RFLW: ${rflw2}` : '',
-            partsCost ? `Parts Cost: ${partsCost}` : ''
-          ]),
-          uploaded_by: state.user?.id || null,
-          related_parts: ''
-        };
-      }
-    }
-
-    function buildPayloadFromRow(row, sourceProfile = { type: 'generic', fileName: '' }) {
-      const original = readRowValue(row, [
-        'part_number', 'Part Number', 'part number', 'PART_NUMBER', 'PartNumber', 'PARTNUMBER', 'Part_Number', 'ITEM_ID'
-      ]);
-
-      if (!original) return null;
-
-      const manufacturer = readRowValue(row, [
-        'manufacturer', 'Manufacturer', 'brand', 'Brand', 'MFGCODE', 'MfgCode'
-      ]);
-
-      const description = readRowValue(row, [
-        'description', 'Description', 'DESC', 'desc', 'LINEDESC', 'LineDesc', 'Part_Name', 'ITEM_DESC'
-      ]);
-
-      const roCountRaw = readRowValue(row, [
-        'ro_count', 'RO Count', 'ro count', 'RO_COUNT', 'ROCOUNT'
-      ]);
-
-      const vehicle = readRowValue(row, [
-        'vehicle', 'Vehicle', 'truck', 'Truck', 'model', 'Model', 'Model Concat', 'MODEL CONCAT', 'ModelConcat', 'Vehicle Type', 'FLTID'
-      ]);
-
-      const category = readRowValue(row, [
-        'MM Category', 'mm category', 'category', 'Category'
-      ]);
-
-      const modelConcat = readRowValue(row, ['Model Concat', 'MODEL CONCAT', 'ModelConcat']);
-      const lastUsedCost = readRowValue(row, ['Last Used Cost', 'LAST USED COST', 'LastUsedCost']);
-      const lastUsedPartCharge = readRowValue(row, ['LastUsedPart_CHGAMT', 'LastUsedPart CHGAMT', 'LASTUSEDPART_CHGAMT']);
-      const listPrice = readRowValue(row, ['LISTPRICE', 'list2']);
-      const fleetPrice = readRowValue(row, ['PRICE', 'fleet2']);
-      const partsCost = readRowValue(row, ['Parts Cost']);
-      const vmrs = readRowValue(row, ['VMRS_ID', 'VMRS_code']);
-      const unitOfMeasure = readRowValue(row, ['UOM', 'Unit_of_measure']);
-      const notesBase = readRowValue(row, ['notes', 'Notes']);
-
-      const normalized = normalizePartNumber(original);
-      let finalManufacturer = manufacturer;
-      let finalVehicle = normalizeVehicleLabel(vehicle || modelConcat || '');
-
-      if (sourceProfile.type === 'middle_mile' && !finalManufacturer) finalManufacturer = 'UNKNOWN';
-      if (sourceProfile.type === 'paccar_price_tape' && !finalManufacturer) finalManufacturer = 'PACCAR';
-      if (sourceProfile.type === 'freightliner_corcentric' && !finalManufacturer) finalManufacturer = 'FREIGHTLINER';
-
-      return {
-        part_number_original: original,
-        part_number_normalized: normalized,
-        description,
-        manufacturer: finalManufacturer,
-        vehicle: finalVehicle,
-        ro_count: Number(roCountRaw || 0),
-        notes: appendPricingToNotes(notesBase, [
-          category ? `Category: ${category}` : '',
-          lastUsedCost ? `Last Used Cost: ${lastUsedCost}` : '',
-          lastUsedPartCharge ? `Last Used Charge: ${lastUsedPartCharge}` : '',
-          listPrice ? `List Price: ${listPrice}` : '',
-          fleetPrice ? `Price: ${fleetPrice}` : '',
-          partsCost ? `Parts Cost: ${partsCost}` : '',
-          unitOfMeasure ? `UOM: ${unitOfMeasure}` : '',
-          vmrs ? `VMRS: ${vmrs}` : ''
-        ]),
-        uploaded_by: state.user?.id || null,
-        related_parts: ''
-      };
-    }
-
-    async function scanUpload() {
-      if (state.isScanning) return;
-      try {
-        showMessage(el.uploadMessage, '', 'success');
-        resetReview();
-        const file = el.partsFile.files[0];
-        if (!file) return showMessage(el.uploadMessage, 'Choose a file first.', 'warning');
-
-        state.isScanning = true;
-        el.scanUploadBtn.disabled = true;
-        el.scanProgressWrap.classList.remove('hidden');
-        setProgress(0);
-        showMessage(el.uploadMessage, 'Scanning file. Large files can take a minute...', 'warning');
-
-        const rows = await fileToRows(file);
-        if (!rows.length) return showMessage(el.uploadMessage, 'No rows found in the file.', 'warning');
-
-        showMessage(el.uploadMessage, `File loaded. ${rows.length.toLocaleString()} rows found. Preparing duplicate check...`, 'warning');
-        setProgress(35);
-        await new Promise(resolve => setTimeout(resolve, 0));
-
-        const sourceProfile = inferSourceProfile(file.name, rows);
-        state.review.rowsScanned = rows.length;
-
-        showMessage(el.uploadMessage, 'Loading existing parts for duplicate check...', 'warning');
-        setProgress(40);
-        await new Promise(resolve => setTimeout(resolve, 0));
-        const existing = await fetchAllParts('ro_count', false);
-        const exactMap = new Map();
-        const normalizedMap = new Map();
-
-        existing.forEach(part => {
-          exactMap.set(buildPartManufacturerKey(part.part_number_original, part.manufacturer), part);
-          normalizedMap.set(buildNormalizedManufacturerKey(part.part_number_normalized, part.manufacturer), part);
-        });
-
-        const uploadExactMap = new Map();
-        const uploadNormalizedMap = new Map();
-
-        const batchSize = 500;
-        for (let i = 0; i < rows.length; i++) {
-          const payload = buildPayloadFromRow(rows[i], sourceProfile);
-          if (payload) {
-            const exactKey = buildPartManufacturerKey(payload.part_number_original, payload.manufacturer);
-            const normKey = buildNormalizedManufacturerKey(payload.part_number_normalized, payload.manufacturer);
-
-            const exact = exactMap.get(exactKey);
-            const pending = uploadExactMap.get(exactKey);
-            if (!exact && pending) {
-              pending.ro_count = Number(pending.ro_count || 0) + Number(payload.ro_count || 0);
-              pending.notes = appendNotePieces([pending.notes,payload.notes]);
-            } else if (exact) {
-              state.review.exactDuplicates.push({ uploaded: payload, existing: exact, skip: false });
-            } else {
-              const possible = normalizedMap.get(normKey) || uploadNormalizedMap.get(normKey);
-              if (possible) {
-                state.review.possibleDuplicates.push({ uploaded: payload, existing: possible, skip: false });
-              } else {
-                const pendingPart = { ...payload, skip: false };
-                state.review.newParts.push(pendingPart);
-                uploadExactMap.set(exactKey, pendingPart);
-                uploadNormalizedMap.set(normKey, pendingPart);
-              }
-            }
-          }
-
-          if ((i + 1) % batchSize === 0 || i === rows.length - 1) {
-            const pct = 40 + ((i + 1) / rows.length) * 55;
-            setProgress(pct);
-            showMessage(el.uploadMessage, `Scanning file... ${(i + 1).toLocaleString()} / ${rows.length.toLocaleString()} rows`, 'warning');
-            await new Promise(resolve => setTimeout(resolve, 0));
-          }
+    async function refreshMonthlyHistory(){
+      if(!state.user||!state.supabase)return;
+      const userId=state.user.id;
+      try{
+        const {data,error}=await state.supabase.from('parts_monthly_imports').select('import_month,completed_at,parts_updated,parts_created,ro_count_added,rows_scanned,rows_excluded').order('completed_at',{ascending:false});
+        if(error)throw error;if(state.user?.id!==userId)return;
+        monthly.history=data||[];monthly.historyReady=true;
+        const last=monthly.history[0];const label=last?'Last updated: '+new Date(last.completed_at).toLocaleString()+' · '+monthLabel(last.import_month)+' usage':'No monthly import recorded yet';
+        byId('monthlyLast').textContent=label;byId('navHistory').textContent=label;
+        byId('monthlyHistory').replaceChildren();
+        for(const h of monthly.history.slice(0,12)){
+          const p=document.createElement('p');p.textContent=monthLabel(h.import_month)+' · '+Number(h.parts_updated-(h.parts_created||0)).toLocaleString()+' updated · '+Number(h.parts_created||0).toLocaleString()+' created · +'+Number(h.ro_count_added).toLocaleString()+' RO · '+new Date(h.completed_at).toLocaleString();byId('monthlyHistory').append(p)
         }
-
-        setProgress(100);
-        renderReview();
-        showMessage(el.uploadMessage, 'Upload scanned. Review the items below before import.', 'success');
-      } catch (err) {
-        console.error(err);
-        showMessage(el.uploadMessage, `Scan error: ${escapeHtml(err.message)}`, 'error');
-      } finally {
-        state.isScanning = false;
-        el.scanUploadBtn.disabled = false;
-        setProgress(100);
+        if(!last)byId('monthlyHistory').textContent='No successful monthly imports yet.';
+      }catch(e){monthly.historyReady=false;byId('monthlyLast').textContent='Monthly import setup required';byId('navHistory').textContent='Monthly import unavailable';byId('monthlyHistory').textContent='Run the supplied monthly migration first. Counts will not be imported without the database history.'}
+      finally{updateMonthlyCommitButton()}
+    }
+    function guessHeader(headers,patterns){return headers.find(x=>patterns.includes(String(x).toUpperCase().replace(/[^A-Z0-9]/g,'')))||''}
+    async function readMonthlyFile(){
+      if(monthly.busy)return;
+      const file=el.partsFile.files?.[0];if(!file){showMessage(el.uploadMessage,'Choose a CSV or Excel file.','warning');return}
+      const token=++monthly.generation;clearMonthlyReview();byId('monthlyMapping').hidden=true;setMonthlyBusy(true);el.scanProgressWrap.classList.remove('hidden');setProgress(0);
+      try{
+        const rows=await fileToRows(file);if(token!==monthly.generation)return;
+        if(!rows.length)throw new Error('No data rows found.');
+        monthly.rows=rows;monthly.file=file;
+        const headers=Object.keys(rows[0]);
+        for(const id of ['monthlyPnColumn','monthlyCountColumn']){
+          const s=byId(id);s.replaceChildren(new Option('Choose column',''),...headers.map(h=>new Option(h,h)));
+        }
+        byId('monthlyPnColumn').value=guessHeader(headers,['PARTNUMBER','PARTNUMBERORIGINAL','ITEMID','PARTNO','PN']);
+        byId('monthlyCountColumn').value=guessHeader(headers,['ROCOUNT','COUNT','USAGECOUNT','REPAIRORDERCOUNT']);
+        byId('monthlyMapping').hidden=false;setMonthlyStep(1);setProgress(100);
+        showMessage(el.uploadMessage,'File read. Select the exact part number and monthly RO count columns. All other columns are ignored.','success');
+      }catch(e){showMessage(el.uploadMessage,'Read failed: '+escapeHtml(e.message),'error')}
+      finally{setMonthlyBusy(false)}
+    }
+    function parseMonthlyCount(raw){
+      const s=String(raw??'').trim();
+      if(!/^\d+$/.test(s))return null;
+      const n=Number(s);return Number.isSafeInteger(n)&&n>=0&&n<=2147483647?n:null;
+    }
+    function createMonthlyGroups(rows,pnColumn,countColumn,existing){
+      const byExact=new Map(),byNorm=new Map(),groups=new Map(),invalid=[];
+      const push=(m,k,p)=>{if(!m.has(k))m.set(k,[]);m.get(k).push(p)};
+      existing.forEach(p=>{const exact=String(p.part_number_original??'');if(exact)push(byExact,exact,p);const norm=normalizePartNumber(exact);if(norm)push(byNorm,norm,p)});
+      for(const row of rows){
+        const pn=String(row[pnColumn]??'').trim(),raw=row[countColumn],count=parseMonthlyCount(raw);
+        if(!pn||pn.length>256||!normalizePartNumber(pn)||count===null||count===0){invalid.push({pn,raw,reason:!pn?'Missing part number':count===0?'Zero usage':count===null?'Invalid count':'Invalid part number'});continue}
+        const g=groups.get(pn)||{pn,increment:0,sourceRows:0,candidates:[],target:null};
+        g.increment+=count;g.sourceRows++;groups.set(pn,g);
       }
+      const out=[],normFrequency=new Map();
+      for(const g of groups.values()){const norm=normalizePartNumber(g.pn);normFrequency.set(norm,(normFrequency.get(norm)||0)+1)}
+      for(const g of groups.values()){
+        if(!Number.isSafeInteger(g.increment)||g.increment>2147483647){invalid.push({pn:g.pn,raw:g.increment,reason:'Aggregate count exceeds limit',sourceRows:g.sourceRows});continue}
+        const exact=byExact.get(g.pn)||[];
+        const candidates=exact.length?exact:byNorm.get(normalizePartNumber(g.pn))||[];
+        g.candidates=candidates;g.target=exact.length===1?exact[0]:null;g.exact=exact.length===1;
+        g.newConflict=!candidates.length&&normFrequency.get(normalizePartNumber(g.pn))>1;
+        g.newEligible=!candidates.length&&!g.newConflict;g.includeNew=g.newEligible;out.push(g);
+      }
+      return {groups:out,invalid};
+    }
+    function validMonthlyMonth(m){return /^\d{4}-(0[1-9]|1[0-2])$/.test(m)&&m>='2000-01'&&m<=localMonth()}
+    async function scanUpload(){
+      if(monthly.busy)return;
+      if(!monthly.rows.length||monthly.file!==el.partsFile.files?.[0]){showMessage(el.uploadMessage,'Read the selected file first.','warning');return}
+      const pnColumn=byId('monthlyPnColumn').value,countColumn=byId('monthlyCountColumn').value, period=byId('monthlyPeriod').value;
+      if(!validMonthlyMonth(period)||!pnColumn||!countColumn||pnColumn===countColumn){showMessage(el.uploadMessage,'Choose a valid reporting month and two different columns.','warning');return}
+      const token=++monthly.generation;clearMonthlyReview();setMonthlyBusy(true);setProgress(35);
+      try{
+        await refreshMonthlyHistory();if(token!==monthly.generation)return;
+        if(!monthly.historyReady){showMessage(el.uploadMessage,'Monthly database setup is missing. No data written.','error');return}
+        if(monthly.history.some(h=>h.import_month.slice(0,7)===period)){showMessage(el.uploadMessage,'This month was already imported. No counts added.','warning');return}
+        const existing=await fetchAllParts('id',true);if(token!==monthly.generation)return;
+        const result=createMonthlyGroups(monthly.rows,pnColumn,countColumn,existing);
+        monthly.groups=result.groups;monthly.invalid=result.invalid;monthly.scanned=monthly.rows.length;monthly.period=period;
+        byId('monthlySummary').hidden=false;setMonthlyStep(2);renderMonthlyReview();setProgress(100);
+        showMessage(el.uploadMessage,'Scan complete. Review the proposed RO count additions. No database rows changed.','success');
+      }catch(e){showMessage(el.uploadMessage,'Scan failed: '+escapeHtml(e.message),'error')}
+      finally{setMonthlyBusy(false)}
+    }
+    function monthlyPlan(){
+      const matches=monthly.groups.filter(g=>g.target), ids=new Set(), duplicate=new Set();
+      for(const g of matches){const id=String(g.target.id);if(ids.has(id))duplicate.add(id);ids.add(id)}
+      const overflow=matches.some(g=>!Number.isSafeInteger(Number(g.target.ro_count||0)+g.increment)||Number(g.target.ro_count||0)+g.increment>2147483647||Number(g.target.ro_count||0)<0);
+      const create=byId('monthlyCreateNew')?.checked?monthly.groups.filter(g=>!g.target&&g.newEligible&&g.includeNew):[];
+      const selected=new Set(create);
+      const excluded=monthly.groups.filter(g=>!g.target&&!selected.has(g)).reduce((n,g)=>n+g.sourceRows,0)+monthly.invalid.reduce((n,x)=>n+(x.sourceRows||1),0);
+      const tooMany=matches.length+create.length>50000;
+      return {matches,create,duplicate,overflow,tooMany,excluded,add:[...matches,...create].reduce((a,g)=>a+g.increment,0)};
+    }
+    function renderMonthlyReview(){
+      const body=byId('monthlyReviewTbody');body.replaceChildren();
+      const plan=monthlyPlan(), pending=monthly.groups.filter(g=>!g.target), selected=new Set(plan.create);
+      byId('monthlyReady').textContent=plan.matches.length;byId('monthlyAmbiguous').textContent=pending.filter(g=>g.candidates.length||g.newConflict).length;byId('monthlyNew').textContent=pending.filter(g=>g.newEligible).length;byId('monthlyInvalid').textContent=monthly.invalid.length;
+      byId('monthlyReviewMessage').textContent=monthLabel(monthly.period)+' · '+monthly.scanned+' source rows · '+plan.matches.length+' matched records · '+plan.create.length+' new parts selected · +'+plan.add.toLocaleString()+' ROs · '+plan.excluded+' source rows excluded.'+(plan.duplicate.size?' Resolve duplicate target selections before importing.':'')+(plan.overflow?' Count limit exceeded; review file.':'')+(plan.tooMany?' Maximum 50,000 affected parts per import.':'');
+      const ordered=[...pending,...plan.matches];
+      for(const g of ordered.slice(0,monthly.limit)){
+        const tr=document.createElement('tr');
+        const values=[g.pn,g.target?String(g.target.ro_count||0):selected.has(g)?'0 (new)':'—',g.increment,g.target?Number(g.target.ro_count||0)+g.increment:selected.has(g)?g.increment:'—'];
+        for(const v of values){const td=document.createElement('td');td.textContent=String(v);tr.append(td)}
+        const td=document.createElement('td');
+        if(g.exact){td.textContent='Exact · '+(g.target.manufacturer||'Unknown manufacturer')+' · '+(g.target.description||'')}
+        else if(g.candidates.length){
+          const select=document.createElement('select');select.setAttribute('aria-label','Choose match for '+g.pn);select.append(new Option('Exclude / select a matching part',''));
+          for(const p of g.candidates)select.append(new Option([p.part_number_original,p.manufacturer,p.description,normalizeVehicleDisplay(p)].filter(Boolean).join(' · '),String(p.id)));
+          select.value=g.target?String(g.target.id):'';select.addEventListener('change',()=>{g.target=g.candidates.find(p=>String(p.id)===select.value)||null;byId('monthlyConfirm').checked=false;renderMonthlyReview()});td.append(select)
+        }else if(g.newConflict){td.textContent='Excluded · conflicting number formats in report; standardize and rescan'}
+        else if(g.newEligible&&byId('monthlyCreateNew').checked){
+          const label=document.createElement('label'), check=document.createElement('input');check.type='checkbox';check.checked=g.includeNew;check.disabled=monthly.busy;check.setAttribute('aria-label','Create '+g.pn);
+          check.addEventListener('change',()=>{g.includeNew=check.checked;byId('monthlyConfirm').checked=false;renderMonthlyReview()});
+          label.append(check,selected.has(g)?' Create · needs title review':' Excluded');td.append(label);
+        }else{td.textContent='New · enable Create new parts to include';}
+        tr.append(td);body.append(tr)
+      }
+      for(const x of monthly.invalid.slice(0,Math.max(0,monthly.limit-ordered.length))){
+        const tr=document.createElement('tr');for(const v of [x.pn||'—','—',x.raw??'—','—',x.reason]){const td=document.createElement('td');td.textContent=String(v);tr.append(td)}body.append(tr)
+      }
+      byId('monthlyShowMore').hidden=ordered.length+monthly.invalid.length<=monthly.limit;
+      state.review.rowsScanned=monthly.scanned;state.review.exactDuplicates=plan.matches.map(()=>({skip:false}));state.review.possibleDuplicates=pending.map(()=>({skip:false}));updateStats();updateMonthlyCommitButton();
+    }
+    function updateMonthlyCommitButton(){
+      const b=byId('monthlyCommit');if(!b)return;const p=monthlyPlan();
+      b.disabled=monthly.busy||!monthly.historyReady||!monthly.period||monthly.period!==byId('monthlyPeriod').value||!(p.matches.length+p.create.length)||p.duplicate.size>0||p.overflow||p.tooMany||!byId('monthlyConfirm').checked||monthly.history.some(h=>h.import_month.slice(0,7)===monthly.period);
+    }
+    async function applyMonthlyCounts(){
+      updateMonthlyCommitButton();if(byId('monthlyCommit').disabled)return;
+      const p=monthlyPlan(),period=monthly.period,scanned=monthly.scanned,token=monthly.generation;
+      const rows=p.matches.map(g=>({id:String(g.target.id),part_number:String(g.target.part_number_original),manufacturer:String(g.target.manufacturer||''),increment:g.increment}));
+      const newRows=p.create.map(g=>({part_number:g.pn,increment:g.increment}));
+      if(!confirm('Add '+p.add.toLocaleString()+' ROs for '+monthLabel(period)+'? Update '+rows.length+' existing parts and create '+newRows.length+' new parts. This month is recorded once. '+p.excluded+' source rows will be excluded.'))return;
+      setMonthlyBusy(true);
+      try{
+        const {data,error}=await state.supabase.rpc('apply_parts_monthly_counts_v2',{p_month:period+'-01',p_rows:rows,p_new_rows:newRows,p_scanned:scanned,p_excluded:p.excluded});
+        if(error)throw error;
+        if(token!==monthly.generation)return;
+        clearMonthlyReview();await refreshMonthlyHistory();
+        if(!data?.import_month)showMessage(el.uploadMessage,'Import response was incomplete. Check import history before retrying.','warning');
+        else showMessage(el.uploadMessage,'Monthly import complete: '+monthLabel(data.import_month)+' · +'+Number(data.ro_count_added).toLocaleString()+' RO counts · '+Number(data.parts_created||0).toLocaleString()+' new parts created. Existing part details were not changed.','success');
+        try{await loadParts('load')}catch(_){showMessage(el.uploadMessage,'Import committed. Refresh parts to see updated totals.','warning')}
+      }catch(e){
+        showMessage(el.uploadMessage,'Import not confirmed: '+escapeHtml(e.message||String(e))+'. Checking history before any retry.','error');await refreshMonthlyHistory();
+      }finally{byId('monthlyConfirm').checked=false;setMonthlyBusy(false)}
     }
 
-
-    async function mergeExisting(existingId, uploaded) {
+    async function mergeManualExisting(existingId, uploaded) {
       for (let attempt = 0; attempt < 5; attempt++) {
       const {data:current,error:readError} = await state.supabase.from('parts').select('*').eq('id',existingId).single();
       if (readError || !current) throw new Error('Could not load existing part for merge: ' + (readError?.message || 'Not found'));
@@ -2633,137 +2632,6 @@
       if (updatedRows?.length) return updatedRows[0];
       }
       throw new Error('Part changed during import or update permission was denied. Retry the merge.');
-    }
-
-    function syncMergedPartLocally(existingId, uploaded, updatedRow) {
-      const idx = state.allParts.findIndex(p => p.id === existingId);
-      if (idx === -1 && updatedRow) {
-        state.allParts.push(updatedRow);
-        renderPartsTable();
-        updateStats();
-        return;
-      }
-      if (idx === -1) return;
-
-      const current = state.allParts[idx];
-      const currentVehicle = normalizeVehicleDisplay(current);
-      const uploadedVehicle = uploaded.vehicle || '';
-      const currentRelated = extractRelatedPartsFromNotes(current.notes);
-      const uploadedRelated = uploaded.related_parts || extractRelatedPartsFromNotes(uploaded.notes);
-
-      const merged = updatedRow || {
-        ...current,
-        ro_count: Number(current.ro_count || 0) + Number(uploaded.ro_count || 0),
-        manufacturer: current.manufacturer || uploaded.manufacturer || '',
-        notes: combineNotesAndRelated(
-          appendNotePieces([current.notes, uploaded.notes, (!state.hasVehicleColumn && uploadedVehicle) ? `Vehicle: ${uploadedVehicle}` : '']),
-          [currentRelated, uploadedRelated].filter(Boolean).join(', ')
-        ),
-        uploaded_by: current.uploaded_by || uploaded.uploaded_by || null
-      };
-
-      if (!updatedRow) {
-        if (state.hasVehicleColumn) {
-          merged.vehicle = current.vehicle || uploadedVehicle || '';
-        } else if (!currentVehicle && uploadedVehicle) {
-          merged.notes = appendNotePieces([current.notes, uploaded.notes, `Vehicle: ${uploadedVehicle}`]);
-        }
-      }
-
-      state.allParts[idx] = merged;
-      renderPartsTable();
-      updateStats();
-    }
-
-    window.mergeExact = async function(index) {
-      try {
-        const item = state.review.exactDuplicates[index];
-        if (!item) return;
-        showMessage(el.uploadMessage, 'Merging exact duplicate...', 'warning');
-        const updatedRow = await mergeExisting(item.existing.id, item.uploaded);
-        syncMergedPartLocally(item.existing.id, item.uploaded, updatedRow);
-        item.skip = true;
-        renderReview();
-        showMessage(el.uploadMessage, 'Exact duplicate merged into existing part.', 'success');
-      } catch (err) {
-        console.error(err);
-        showMessage(el.uploadMessage, `Merge error: ${escapeHtml(err.message || String(err))}`, 'error');
-      }
-    };
-
-    window.skipExact = function(index) {
-      const item = state.review.exactDuplicates[index];
-      if (item) { item.skip = true; renderReview(); }
-    };
-
-    window.mergePossible = async function(index) {
-      try {
-        const item = state.review.possibleDuplicates[index];
-        if (!item) return;
-        showMessage(el.uploadMessage, 'Merging possible duplicate...', 'warning');
-        const updatedRow = await mergeExisting(item.existing.id, item.uploaded);
-        syncMergedPartLocally(item.existing.id, item.uploaded, updatedRow);
-        item.skip = true;
-        renderReview();
-        showMessage(el.uploadMessage, 'Possible duplicate merged into existing part.', 'success');
-      } catch (err) {
-        console.error(err);
-        showMessage(el.uploadMessage, `Merge error: ${escapeHtml(err.message || String(err))}`, 'error');
-      }
-    };
-
-    window.keepSeparate = function(index) {
-      const item = state.review.possibleDuplicates[index];
-      if (item) {
-        state.review.newParts.push({ ...item.uploaded, skip: false });
-        item.skip = true;
-        renderReview();
-      }
-    };
-
-    window.skipPossible = function(index) {
-      const item = state.review.possibleDuplicates[index];
-      if (item) { item.skip = true; renderReview(); }
-    };
-
-    window.showMoreReview = function(type) {
-      state.reviewVisible[type] = (state.reviewVisible[type] || REVIEW_PAGE_SIZE) + REVIEW_PAGE_SIZE;
-      renderReview();
-    };
-
-    async function mergeAllItems(items, successMessage) {
-      const activeItems = items.filter(item => item && !item.skip);
-      if (!activeItems.length) {
-        showMessage(el.uploadMessage, 'Nothing to merge.', 'warning');
-        return;
-      }
-
-      try {
-        showMessage(el.uploadMessage, `Merging ${activeItems.length} items...`, 'warning');
-        for (let i = 0; i < activeItems.length; i++) {
-          const item = activeItems[i];
-          const updatedRow = await mergeExisting(item.existing.id, item.uploaded);
-          syncMergedPartLocally(item.existing.id, item.uploaded, updatedRow);
-          item.skip = true;
-          if ((i + 1) % 10 === 0 || i === activeItems.length - 1) {
-            showMessage(el.uploadMessage, `Merging ${i + 1} of ${activeItems.length} items...`, 'warning');
-            await new Promise(resolve => setTimeout(resolve, 0));
-          }
-        }
-        renderReview();
-        showMessage(el.uploadMessage, successMessage.replace('{count}', activeItems.length), 'success');
-      } catch (err) {
-        console.error(err);
-        showMessage(el.uploadMessage, `Merge all error: ${escapeHtml(err.message || String(err))}`, 'error');
-      }
-    }
-
-    async function mergeAllExact() {
-      await mergeAllItems(state.review.exactDuplicates, 'Merged {count} exact duplicates into existing parts.');
-    }
-
-    async function mergeAllPossible() {
-      await mergeAllItems(state.review.possibleDuplicates, 'Merged {count} possible duplicates into existing parts.');
     }
 
 
@@ -2870,7 +2738,7 @@
         const existing = await findExistingPartByPartAndManufacturer(payload.part_number_original, payload.manufacturer);
 
         if (existing) {
-          await mergeExisting(existing.id, payload);
+          await mergeManualExisting(existing.id, payload);
           await loadParts('load');
           clearManualPartForm();
           return showMessage(el.manualPartMessage, 'Matching part + manufacturer already existed, so it was merged and the notes were kept.', 'success');
@@ -2895,32 +2763,6 @@
         showMessage(el.manualPartMessage, 'Part added.', 'success');
       } catch (err) {
         showMessage(el.manualPartMessage, `Add part failed: ${escapeHtml(err.message)}`, 'error');
-      }
-    }
-
-    async function importApproved() {
-      try {
-        const payload = state.review.newParts
-          .filter(x => !x.skip)
-          .map(item => buildStoredRecord(item));
-
-        if (!payload.length) return showMessage(el.uploadMessage, 'No approved new parts left to import.', 'warning');
-
-        const chunkSize = 1000;
-        for (let i = 0; i < payload.length; i += chunkSize) {
-          const chunk = payload.slice(i, i + chunkSize);
-          const { error } = await state.supabase.from('parts').insert(chunk);
-          if (error) throw error;
-          showMessage(el.uploadMessage, `Importing... ${Math.min(i + chunk.length, payload.length).toLocaleString()} / ${payload.length.toLocaleString()}`, 'warning');
-          await new Promise(resolve => setTimeout(resolve, 0));
-        }
-
-        state.review.newParts.forEach(item => item.skip = true);
-        renderReview();
-        await loadParts('load');
-        showMessage(el.uploadMessage, `${payload.length.toLocaleString()} new parts imported.`, 'success');
-      } catch (err) {
-        showMessage(el.uploadMessage, `Import error: ${escapeHtml(err.message)}`, 'error');
       }
     }
 
@@ -2963,6 +2805,7 @@
         showMessage(el.uploadMessage, `Logged in, but parts table could not load. Run the SQL setup in Supabase first. Error: ${escapeHtml(err.message)}`, 'error');
       }
       updateStats();
+      refreshMonthlyHistory();
     }
 
     async function login() {
@@ -3065,7 +2908,12 @@
           showMessage(el.bootMessage, 'Supabase library did not load. Save the file again, commit, then hard refresh the site.', 'error');
           return;
         }
+        // PRODUCTION BUILD LOCK: only initialize the explicitly configured original parts project.
+        if (SUPABASE_URL !== "https://asktsoajslylhuxajnic.supabase.co" || !SUPABASE_ANON_KEY.startsWith("sb_publishable_")) {
+          throw new Error("Production build: Supabase project does not match the configured original Parts Search project.");
+        }
         state.supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        initializeMonthlyDashboard();
         initializeSectionToggles();
         initializePartPhotos();
         initializePartTitleEditing();
@@ -3095,6 +2943,8 @@
             await afterAuth();
           } else {
             state.user = null;
+            resetReview();
+            monthly.vinRequest++;monthly.vin=null;byId('vinApply').disabled=true;byId('vinInput').value='';byId('vinResult').textContent='Enter a VIN to identify the vehicle.';
             el.authCard.classList.remove('hidden');
             el.appShell.classList.add('hidden');
           }
@@ -3113,6 +2963,7 @@
             await detectVehicleColumn();
             await detectPartLinksTable();
             state.vehicleOptionsLoaded = false;
+            await refreshMonthlyHistory();
             await loadParts('load');
             populateVehicleFilter();
             showMessage(el.uploadMessage, 'Refreshed.', 'success');
@@ -3124,9 +2975,6 @@
         el.addManualPartBtn.addEventListener('click', addManualPart);
         el.clearManualPartBtn.addEventListener('click', clearManualPartForm);
         el.linkRelatedBtn.addEventListener('click', linkSelectedParts);
-        el.mergeAllExactBtn.addEventListener('click', mergeAllExact);
-        el.mergeAllPossibleBtn.addEventListener('click', mergeAllPossible);
-        el.importApprovedBtn.addEventListener('click', importApproved);
         el.searchInput.addEventListener('input', () => {
           state.currentSearchText = el.searchInput.value.trim();
           state.lastInputAt = Date.now();
