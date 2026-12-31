@@ -450,6 +450,38 @@ body{background:var(--page-top)}.wrap{max-width:none;padding:14px 24px}body:has(
   
 .parts-read-only [onclick^="removePartLink"],.parts-read-only #linkRelatedBtn,.parts-read-only #addManualPartBtn{display:none!important}
 </style>
+<style id="photo-diagrams-v26-style">
+#photoDiagramView{--pd-border:var(--border,#344555);--pd-surface:var(--card,#172331);font-size:14px}
+#photoDiagramView[hidden]{display:none!important}
+#photoDiagramView .pd-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin:12px 0}
+#photoDiagramView .pd-heading h3,#photoDiagramView .pd-heading h4{margin:0 0 5px;overflow-wrap:anywhere}
+#photoDiagramView .pd-heading p{margin:0}
+#photoDiagramView .pd-panel{padding:14px;border:1px solid var(--pd-border);background:var(--pd-surface);border-radius:10px;margin:12px 0;min-width:0}
+#photoDiagramView .pd-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0}
+#photoDiagramView .pd-row .pd-field{flex:1 1 180px}
+#photoDiagramView .pd-field{display:grid;gap:6px;min-width:0;margin:8px 0 12px;font-weight:600}
+#photoDiagramView .pd-field input,#photoDiagramView .pd-field select{width:100%;box-sizing:border-box;min-height:40px}
+#photoDiagramView .pd-check{display:flex;flex-wrap:nowrap;align-items:center;gap:7px;font-size:13px;margin:8px 0 4px}
+#photoDiagramView .pd-check input{width:auto;min-width:auto;flex:none}
+#photoDiagramView .pd-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;margin-top:12px}
+#photoDiagramView .pd-diagram-card{display:flex;align-items:center;text-align:left;justify-content:flex-start;gap:12px;width:100%;padding:13px;border:1px solid var(--pd-border);background:var(--pd-surface);color:var(--text,#e8eff7);border-radius:9px;white-space:normal}
+#photoDiagramView .pd-diagram-card:hover{border-color:var(--accent,#5d9bd4)}
+#photoDiagramView .pd-card-name{flex:1;display:grid;gap:5px;min-width:0;overflow-wrap:anywhere}
+#photoDiagramView .pd-card-name small{font-size:12px;color:var(--muted,#a0b4c6);font-weight:400}
+#photoDiagramView .pd-card-name .pd-archive{color:#e7ab63}
+#photoDiagramView .pd-photo-icon{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:6px;background:#22415b;color:#b5dfff;font-size:22px;line-height:1}
+#photoDiagramView .pd-arrow{color:var(--muted,#a0b4c6);font-size:24px}
+#photoDiagramView .pd-views{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 5px}
+#photoDiagramView .pd-views button{white-space:normal;overflow-wrap:anywhere}
+#photoDiagramView .pd-image-frame{position:relative;width:100%;margin:0 auto;background:#fff;border-radius:8px;overflow:hidden;line-height:0}
+#photoDiagramView .pd-image-frame>img{display:block;width:100%;height:auto;max-width:100%;border:0;border-radius:0;object-fit:contain;margin:0}
+#photoDiagramView .pd-preview{display:block;max-height:380px;max-width:100%;object-fit:contain;margin:8px auto;background:white;border-radius:7px}
+#photoDiagramView .pd-preview[hidden]{display:none}
+#photoDiagramView .pd-status{font-size:13px;color:var(--muted,#a7bfd5);min-height:16px;overflow-wrap:anywhere;margin:8px 0}
+#photoDiagramView .pd-photo-host{min-width:0;margin-top:10px}
+#photoDiagramView .pd-row button{white-space:normal}
+@media (max-width:640px){#photoDiagramView .pd-heading{display:grid;gap:8px}#photoDiagramView .pd-row .pd-field{flex:1 1 100%}#photoDiagramView .pd-panel{padding:10px}}
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -883,6 +915,7 @@ body{background:var(--page-top)}.wrap{max-width:none;padding:14px 24px}body:has(
       <section id="serviceJobAidView" hidden></section>
 <section id="frontEndDiagramView" hidden></section>
       </section>
+      <section id="photoDiagramView" hidden></section>
     </dialog>
 <template id="serviceJobAidTemplate"><style>
 :host{display:block;color-scheme:dark;--bg:#0d131b;--card:#141e29;--card2:#1b2835;--border:#304152;--text:#eff4f9;--muted:#aebdcc;--blue:#2584e9;--accent:#83bbf7;--green:#9ce1b2;--warn:#ffcd85}*{box-sizing:border-box}html{scroll-behavior:smooth}:host{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,35px);line-height:1.2;letter-spacing:-.03em}h2{font-size:20px;line-height:1.3}h3{font-size:16px}.sub{color:var(--muted);font-size:13px}.brand{font-weight:750;font-size:14px;letter-spacing:.04em;display:flex;align-items:center;gap:10px}.brand svg{color:#8bc5ff;width:24px;height:24px}.banner{border-bottom:1px solid var(--border);background:#111e2b}.bar{max-width:1480px;margin:auto;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}.preview{color:#a9b7c5;font-size:12px;border:1px solid #415367;border-radius:20px;padding:5px 10px}.shell{max-width:1480px;padding:22px 24px;margin:auto;display:grid;grid-template-columns:238px minmax(0,1fr);gap:20px}.nav{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;gap:5px}.nav h2{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;padding:0 8px 8px}.nav button{width:100%;background:transparent;border:1px solid transparent;color:var(--muted);border-radius:9px;text-align:left;padding:11px;display:flex;gap:10px;align-items:center;font-weight:580;line-height:1.25}.nav button:hover{background:var(--card)}.nav button[aria-current=true]{background:#203b56;color:#edffff;border-color:#3b6894}.nav svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;flex:none}.content{min-width:0}.header{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:16px}.header p{margin-top:5px}.search-wrap{position:relative;min-width:210px;max-width:300px;flex:1}.search{width:100%;border:1px solid var(--border);border-radius:10px;background:var(--card);padding:12px 12px;font-size:14px}.results{position:absolute;right:0;left:0;top:48px;z-index:20;max-height:350px;overflow:auto;background:var(--card2);border:1px solid #4e6680;border-radius:10px;box-shadow:0 10px 30px #0008}.results button{width:100%;background:none;border:0;border-bottom:1px solid var(--border);text-align:left;padding:10px;color:var(--text)}.results button:hover{background:#284868}.results small{display:block;color:var(--muted)}.toolbar{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 17px}.toolbar button,.btn{border:1px solid var(--border);background:var(--card2);border-radius:8px;padding:8px 13px;font-size:13px;font-weight:650}.toolbar button[aria-pressed=true],.btn:hover{background:#235888;border-color:#5e9ddd}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:15px}.metric{padding:13px 15px;background:var(--card);border:1px solid var(--border);border-radius:10px}.metric b{font-size:18px;font-weight:750;display:block;overflow-wrap:anywhere}.metric small{font-size:12px;color:var(--muted)}.primary{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(280px,1fr);gap:14px;align-items:start}.panel{background:var(--card);border:1px solid var(--border);border-radius:13px;overflow:hidden}.head{padding:13px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px}.head h2{font-size:16px}.art{position:relative;background:#e9eaec;overflow:hidden;isolation:isolate}.art img{position:absolute;top:0;left:0;width:100%;max-width:none;height:auto;display:block;pointer-events:none}.markers{position:absolute;inset:0}.leaders{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}.leaders line{stroke:#155a9e;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linecap:round}.leaders circle{stroke:#155a9e;fill:white;stroke-width:1.5;vector-effect:non-scaling-stroke}.marker{position:absolute;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;background:#124976;color:white;font-weight:800;box-shadow:0 2px 6px #0a243b88;z-index:2;padding:0}.marker[aria-pressed=true],.marker:hover{background:#0a77e4;outline:3px solid #88c8ff;z-index:4}.artnote{padding:10px 13px;color:var(--muted);font-size:12px;border-top:1px solid var(--border);background:#192532}.legend{display:flex;gap:6px;flex-wrap:wrap;padding:13px}.legend button{background:#1c2d3e;border:1px solid var(--border);text-align:left;border-radius:7px;padding:6px 8px;display:flex;align-items:center;gap:5px;font-size:12px}.legend button[aria-pressed=true]{border-color:var(--accent);background:#234a70}.badge{border-radius:50%;display:inline-grid;place-items:center;background:#244e74;color:white;font-size:12px;font-weight:800;min-width:24px;height:24px;flex:none}.body{padding:16px}.component{display:flex;align-items:center;gap:9px;margin-bottom:10px}.component h2{font-size:18px}.group-select{display:block;width:100%;border:1px solid var(--border);border-radius:8px;background:#0e1c2c;padding:10px;margin:8px 0 12px}.pn{color:var(--accent);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:15px;overflow-wrap:anywhere;font-weight:650}.pnline{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:5px}.price{font-size:28px;letter-spacing:-.02em;font-weight:750;margin-top:14px}.detail-rule{background:#1a2a38;border:1px solid var(--border);border-radius:8px;padding:10px;margin-top:12px}.detail-rule b{color:var(--green);display:block;font-size:14px;overflow-wrap:anywhere}.warning{color:var(--warn);font-size:13px;border-left:3px solid #d79b4d;padding:7px 10px;margin-top:12px;background:#342a20;border-radius:3px}.data-panel{margin-top:15px}.list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.list-head input{background:#0e1925;border:1px solid var(--border);border-radius:8px;padding:8px;max-width:240px;min-width:130px}.table-wrap{overflow:auto;max-height:430px}table{border-collapse:collapse;width:100%;min-width:590px;font-size:13px}th{font-weight:650;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em;position:sticky;top:0;background:#1a2937;z-index:5}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:middle}td:first-child{width:40px}td:last-child,th:last-child{text-align:right}td .title{font-weight:620;display:block}.row-select{background:transparent;border:0;padding:0;text-align:left;font-weight:650;color:var(--text);width:100%}.row-select:hover{text-decoration:underline}tr.selected td{background:#203b54}tr:hover td{background:#1d3145}.muted{color:var(--muted)}.mini-flag{color:var(--warn);font-size:11px;display:block}.rules-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;margin-top:15px}.rules{padding:0 0 0 20px;margin:3px 0}.rules li{margin-bottom:9px}.notes h3{margin-top:14px}.notes h3:first-child{margin-top:0}.notes p{color:var(--muted);margin-top:5px}.sources{font-size:12px;color:var(--muted);margin-top:13px}.sources a{color:var(--accent);overflow-wrap:anywhere}.footer{font-size:12px;color:var(--muted);padding:15px 0}.mobile-nav{display:none}[hidden]{display:none!important}
@@ -1790,13 +1823,13 @@ $('backPlates').onclick=()=>$('platePanel').scrollIntoView({behavior:'smooth',bl
       for(let i=0;i<raw.length;i++){h^=raw.charCodeAt(i);h=Math.imul(h,16777619);}
       return String(prefix).replace(/[^a-zA-Z0-9:_-]/g,'_').slice(0,100)+':'+(h>>>0).toString(16).padStart(8,'0');
     }
-    function attachCustomDiagramCallouts({frame,anchor=frame,key,active,openPart}){
+    function attachCustomDiagramCallouts({frame,anchor=frame,key,active,openPart,editable=()=>true}){
       const mk=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;};
       const css=(e,s)=>{e.style.cssText=s;return e;};
       const btn=(label)=>{const b=css(mk('button',label),'border:1px solid #567c99;background:#1b3650;color:#e9f2fb;border-radius:7px;padding:8px 11px;font-size:13px;cursor:pointer;font-weight:600;');b.type='button';return b;};
       const uid=state.user?.id;
       const alive=()=>!disposed&&frame.isConnected&&!!active()&&!!uid&&state.user?.id===uid;
-      const editor=()=>alive()&&state.canEditProtected===true;
+      const editor=()=>alive()&&state.canEditProtected===true&&editable();
       let disposed=false,ready=false,rows=[],mode=null,selected=null,draft=null,chosen=null,busy=false,request=0,searchToken=0,timer=null;
       const overlay=css(mk('div'),'position:absolute;inset:0;z-index:14;pointer-events:none;overflow:hidden;');
       overlay.dataset.customOverlay='true';frame.append(overlay);
@@ -2147,6 +2180,285 @@ for(const id of ['scope','make','side','permit'])$(id).addEventListener('change'
       return {show(){if(!reset)mount();reset()},cancel(){lookupVersion++;cancelLandingLinks?.()}};
     }
 
+    // V2.6 — user-created shared photo diagrams. Reuses the existing v2.5
+    // custom callout editor and live part links. No change to original catalog data.
+    const PHOTO_DIAGRAM_CATEGORIES=[
+      'Body / bumper / hood','Engine / cooling','Air system','Suspension','Brakes / wheel end',
+      'Driveline / steering','Trailer','Electrical / lighting','Cab / accessories','Other'
+    ];
+    const PHOTO_DIAGRAM_COLUMNS='id,title,category,vehicle_make,archived,created_at,updated_at';
+    const PHOTO_VIEW_COLUMNS='id,diagram_id,label,width,height,archived,created_at,updated_at';
+    function photoDiagramPlateKey(photoId){
+      if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(photoId)))throw new Error('Invalid photo ID.');
+      return 'custom-photo:'+String(photoId).toLowerCase();
+    }
+    async function preparePhotoDiagramImage(file){
+      if(!file)throw new Error('Choose a photo first.');
+      if(file.size>25*1024*1024)throw new Error('Choose a photo under 25 MB.');
+      if(file.type&&!file.type.startsWith('image/'))throw new Error('Choose an image file.');
+      if(/svg/i.test(file.type||'')||/\.svgz?$/i.test(file.name||''))throw new Error('SVG is not accepted. Use JPG, PNG or WebP.');
+      const url=URL.createObjectURL(file);
+      try{
+        const img=new Image();
+        await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('This image could not be opened. Try a JPG, PNG or WebP photo.'));img.src=url;});
+        const ow=img.naturalWidth,oh=img.naturalHeight;
+        if(!ow||!oh||ow*oh>90000000)throw new Error('The image has unsupported dimensions. Try a smaller photo.');
+        let scale=Math.min(1,2400/Math.max(ow,oh));
+        const canvas=document.createElement('canvas');
+        for(let attempt=0;attempt<5;attempt++){
+          canvas.width=Math.max(1,Math.round(ow*scale));canvas.height=Math.max(1,Math.round(oh*scale));
+          const ctx=canvas.getContext('2d',{alpha:false});
+          if(!ctx)throw new Error('Image processing is unavailable in this browser.');
+          ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);
+          ctx.drawImage(img,0,0,canvas.width,canvas.height);
+          for(const quality of [0.92,0.84,0.74,0.64]){
+            const dataURL=canvas.toDataURL('image/jpeg',quality);
+            if(dataURL.startsWith('data:image/jpeg;base64,')&&dataURL.length-23<=2000000){
+              const base64=dataURL.slice(23);
+              return {base64,width:canvas.width,height:canvas.height,dataURL};
+            }
+          }
+          scale*=0.8;
+        }
+        throw new Error('Could not compress the photo below 1.5 MB. Try a smaller image.');
+      }finally{URL.revokeObjectURL(url);}
+    }
+    function initializePhotoDiagramLibrary({root,dialog,back,openPart}){
+      let serial=0,photoSerial=0,session=null,calloutWidget=null,selectedDiagram=null,selectedView=null,photoRows=[],diagramRows=[],filterText='',filterCategory='All categories',showArchived=false,showArchivedViews=false;
+      const editor=()=>!!(state.user&&state.canEditProtected===true);
+      const alive=n=>n===serial&&!!session&&state.user?.id===session&&dialog.open&&!root.hidden&&root.isConnected;
+      const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e};
+      const button=(txt,fn,kind='secondary')=>{const e=el('button',txt,kind);e.type='button';e.onclick=fn;return e};
+      const panel=(...children)=>{const e=el('div',undefined,'pd-panel');e.append(...children);return e};
+      const row=(...children)=>{const e=el('div',undefined,'pd-row');e.append(...children);return e};
+      const status=txt=>{const e=el('p',txt||'','pd-status');e.setAttribute('role','status');return e};
+      function field(label,control){
+        const e=el('label',undefined,'pd-field');e.append(el('span',label),control);return e;
+      }
+      function input(placeholder='',value='',max=120){
+        const e=el('input');e.type='text';e.value=value;e.placeholder=placeholder;e.maxLength=max;return e;
+      }
+      function dropdown(options,selected){
+        const e=el('select');for(const x of options){const o=el('option',x);o.value=x;e.append(o);}
+        e.value=options.includes(selected)?selected:options[0];return e;
+      }
+      function clearCallout(){photoSerial++;calloutWidget?.destroy();calloutWidget=null;}
+      function cancel(){++serial;clearCallout();session=null;root.replaceChildren();selectedDiagram=null;selectedView=null;}
+      async function query(q){const {data,error}=await q;if(error)throw error;return data||[];}
+      async function rpc(name,args){const {data,error}=await state.supabase.rpc(name,args);if(error)throw error;return data;}
+      async function pages(table,columns,n){
+        const all=[];
+        for(let start=0;start<10000;start+=250){
+          if(!alive(n))return [];
+          const batch=await query(state.supabase.from(table).select(columns).order('updated_at',{ascending:false}).order('id',{ascending:true}).range(start,start+249));
+          all.push(...batch);if(batch.length<250)break;
+        }
+        return all;
+      }
+      function base(title,sub,controls=[]){
+        root.replaceChildren();const header=el('div',undefined,'pd-heading');
+        const names=el('div');names.append(el('h3',title),el('p',sub,'muted small'));header.append(names,row(...controls));root.append(header);
+      }
+      async function list(){
+        const n=++serial;clearCallout();selectedDiagram=null;selectedView=null;
+        base('Photo diagrams','Your shared visual parts references.',[button('All diagram folders',back)]);
+        const loading=status('Loading photo diagrams…');root.append(loading);
+        try{diagramRows=await pages('parts_photo_diagrams_v1',PHOTO_DIAGRAM_COLUMNS,n);if(!alive(n))return;renderList(n);}
+        catch(e){if(alive(n)){loading.textContent='Photo library could not load: '+(e.message||String(e));root.append(button('Retry',list));}}
+      }
+      function renderList(n){
+        if(!alive(n))return;
+        const controls=[button('All diagram folders',back)];
+        if(editor())controls.unshift(button('+ New diagram',()=>showUpload(null),'primary'));
+        base('Photo diagrams','Find or create named photo diagrams.',controls);
+        const search=input('Search name, make or category',filterText,100);search.type='search';
+        const category=dropdown(['All categories',...PHOTO_DIAGRAM_CATEGORIES],filterCategory);
+        const filters=row(field('Find a diagram',search),field('Component category',category));
+        const archive=el('input');archive.type='checkbox';archive.checked=showArchived;
+        if(editor()){const l=el('label',undefined,'pd-check');l.append(archive,el('span','Include archived diagrams'));filters.append(l);}
+        root.append(panel(filters));
+        const listHost=el('div',undefined,'pd-list');root.append(listHost);
+        const draw=()=>{
+          listHost.replaceChildren();
+          const q=filterText.trim().toLowerCase();
+          const found=diagramRows.filter(d=>(!d.archived||(editor()&&showArchived))&&(filterCategory==='All categories'||d.category===filterCategory)&&(!q||[d.title,d.category,d.vehicle_make].join(' ').toLowerCase().includes(q)));
+          if(!found.length){listHost.append(panel(el('p',q?'No matching diagrams.':editor()?'No photo diagrams yet. Select New diagram to upload the first photo.':'No shared photo diagrams yet.','muted')));return;}
+          for(const d of found){
+            const b=el('button',undefined,'pd-diagram-card');b.type='button';
+            const icon=el('span','▧','pd-photo-icon'),text=el('span',undefined,'pd-card-name');
+            text.append(el('strong',d.title),el('small',[d.category,d.vehicle_make].filter(Boolean).join(' · ')));
+            if(d.archived)text.append(el('small','Archived','pd-archive'));
+            b.append(icon,text,el('span','›','pd-arrow'));b.onclick=()=>openDiagram(d.id);listHost.append(b);
+          }
+        };
+        search.addEventListener('input',()=>{filterText=search.value;draw()});
+        category.addEventListener('change',()=>{filterCategory=category.value;draw()});
+        archive.addEventListener('change',()=>{showArchived=archive.checked;draw()});
+        draw();
+      }
+      async function openDiagram(id,preferred=null){
+        const n=++serial;clearCallout();selectedDiagram=null;selectedView=null;photoRows=[];
+        base('Photo diagram','Loading saved diagram…',[button('Back to Photo diagrams',list)]);
+        try{
+          const [ds,ps]=await Promise.all([
+            query(state.supabase.from('parts_photo_diagrams_v1').select(PHOTO_DIAGRAM_COLUMNS).eq('id',id).limit(1)),
+            query(state.supabase.from('parts_photo_diagram_images_v1').select(PHOTO_VIEW_COLUMNS).eq('diagram_id',id).order('created_at',{ascending:true}).order('id',{ascending:true}).limit(50))
+          ]);
+          if(!alive(n))return;
+          if(!ds[0])throw new Error('This diagram is unavailable or archived.');
+          selectedDiagram=ds[0];photoRows=ps;
+          selectedView=photoRows.find(p=>p.id===preferred&&(!p.archived||editor()))||photoRows.find(p=>!p.archived)||null;
+          if(selectedView?.archived&&editor())showArchivedViews=true;
+          renderDetail(n);
+        }catch(e){if(alive(n)){root.append(panel(status(e.message||String(e)),button('Back to Photo diagrams',list)));}}
+      }
+      function renderDetail(n){
+        if(!alive(n)||!selectedDiagram)return;
+        clearCallout();
+        const d=selectedDiagram;
+        const controls=[button('Back to Photo diagrams',list)];
+        if(editor()){
+          if(!d.archived)controls.unshift(button('+ Add photo',()=>showUpload(d),'primary'));
+          controls.push(button('Edit diagram name',()=>editDiagram(d)));
+          controls.push(button(d.archived?'Restore diagram':'Archive diagram',()=>archiveDiagram(d)));
+        }
+        base(d.title,[d.category,d.vehicle_make,d.archived?'Archived — editor view':''].filter(Boolean).join(' · '),controls);
+        const viewBar=el('div',undefined,'pd-views');
+        const photoHost=el('div',undefined,'pd-photo-host');
+        const toolbar=panel(el('strong','Photo views'),viewBar);
+        if(editor()){
+          const archive=el('input');archive.type='checkbox';archive.checked=showArchivedViews;
+          const label=el('label',undefined,'pd-check');label.append(archive,el('span','Include archived photo views'));toolbar.append(label);
+          archive.addEventListener('change',()=>{showArchivedViews=archive.checked;if(selectedView?.archived&&!showArchivedViews){selectedView=photoRows.find(p=>!p.archived)||null;renderDetail(n);}else drawViews();});
+        }
+        root.append(toolbar,photoHost);
+        function drawViews(){
+          viewBar.replaceChildren();
+          const available=photoRows.filter(p=>!p.archived||(editor()&&showArchivedViews));
+          for(const p of available){
+            const b=button(p.label+(p.archived?' (archived)':''),()=>{selectedView=p;drawViews();renderPhoto(n,photoHost,p);},p.id===selectedView?.id?'primary':'secondary');
+            b.setAttribute('aria-pressed',String(p.id===selectedView?.id));viewBar.append(b);
+          }
+          if(!available.length)viewBar.append(el('span','No active photo views.','muted'));
+        }
+        drawViews();
+        if(selectedView)renderPhoto(n,photoHost,selectedView);
+        else photoHost.append(panel(status('No active photos in this diagram.')));
+      }
+      async function renderPhoto(n,host,p){
+        clearCallout();const v=++photoSerial;host.replaceChildren();
+        const d=selectedDiagram;
+        const control=[];
+        if(editor()){
+          control.push(button('Rename photo',()=>editPhoto(d,p)));
+          control.push(button(p.archived?'Restore photo':'Archive photo',()=>archivePhoto(d,p)));
+        }
+        const photoHeader=el('div',undefined,'pd-heading');photoHeader.append(el('h4',p.label),row(...control));host.append(photoHeader);
+        const loading=status('Loading photo…');host.append(loading);
+        try{
+          const data=await rpc('read_photo_diagram_image_v1',{p_photo_id:p.id});
+          if(!alive(n)||photoSerial!==v)return;
+          if(typeof data!=='string'||!data.length||!/^[A-Za-z0-9+/=]+$/.test(data))throw new Error('Invalid image response.');
+          const frame=el('div',undefined,'pd-image-frame');
+          // Actual photo bounds (no letterbox) match the callout coordinate frame.
+          frame.style.maxWidth=Math.max(80,Math.min(1150,Math.round(820*p.width/p.height)))+'px';
+          const img=el('img');img.alt=d.title+' — '+p.label;img.width=p.width;img.height=p.height;img.draggable=false;
+          img.addEventListener('load',()=>{
+            if(!alive(n)||photoSerial!==v||!img.isConnected)return;
+            calloutWidget?.destroy();
+            calloutWidget=attachCustomDiagramCallouts({
+              frame,anchor:frame,key:photoDiagramPlateKey(p.id),active:()=>alive(n)&&photoSerial===v,
+              editable:()=>editor()&&!d.archived&&!p.archived,
+              openPart
+            });
+          });
+          img.addEventListener('error',()=>{if(alive(n)&&photoSerial===v){loading.textContent='Saved image could not be displayed. Try reopening this photo.';loading.hidden=false;}});
+          frame.append(img);host.append(frame);
+          loading.hidden=true;img.src='data:image/jpeg;base64,'+data;
+          host.append(el('p','Editor-uploaded reference. Verify part fitment before ordering.','muted small'));
+        }catch(e){if(alive(n)&&photoSerial===v){loading.textContent='Photo could not load: '+(e.message||String(e));host.append(button('Retry',()=>renderPhoto(n,host,p)));}}
+      }
+      function showUpload(d){
+        if(!editor())return;
+        const n=++serial;clearCallout();
+        const diagramId=d?.id||crypto.randomUUID(),photoId=crypto.randomUUID();
+        base(d?'Add photo to '+d.title:'New photo diagram',d?'Upload another view. Existing photo locations and callouts will stay unchanged.':'Name the assembly and choose the first photo.',[button('Cancel',()=>d?openDiagram(d.id):list())]);
+        const title=input('e.g. Volvo VNL hood latch',d?.title||'');
+        const category=dropdown(PHOTO_DIAGRAM_CATEGORIES,d?.category||'Other');
+        const make=input('e.g. Volvo VNL 2022',d?.vehicle_make||'',80);
+        const photoLabel=input('e.g. Main view',d?'':'Main view');
+        const picker=el('input');picker.type='file';picker.accept='image/*';
+        const preview=el('img',undefined,'pd-preview');preview.alt='Photo preview';preview.hidden=true;
+        const message=status('Select an image to preview it.');const save=button(d?'Save photo':'Create diagram',saveNow,'primary');save.disabled=true;
+        const fields=[...(d?[]:[field('Diagram name',title),row(field('Category',category),field('Make / model (optional)',make))]),field('Photo view name',photoLabel),field('Photo',picker),preview,message,save];
+        const form=panel(...fields);root.append(form);
+        let prepared=null,busy=false,processing=false,prepSeq=0;
+        function validate(){save.disabled=!editor()||busy||processing||!prepared||!photoLabel.value.trim()||(!d&&!title.value.trim());}
+        for(const f of [title,photoLabel])f.addEventListener('input',validate);
+        picker.addEventListener('change',async()=>{
+          const file=picker.files?.[0],token=++prepSeq;
+          prepared=null;preview.hidden=true;processing=!!file;message.textContent=file?'Preparing image…':'Choose a photo.';validate();
+          if(!file)return;
+          try{
+            const result=await preparePhotoDiagramImage(file);
+            if(!alive(n)||token!==prepSeq)return;
+            prepared=result;preview.src=result.dataURL;preview.hidden=false;message.textContent='Ready to save · '+result.width+' × '+result.height;
+          }catch(e){if(alive(n)&&token===prepSeq)message.textContent=e.message||String(e);}
+          finally{if(alive(n)&&token===prepSeq){processing=false;validate();}}
+        });
+        async function saveNow(){
+          if(!alive(n)||!editor()||save.disabled||!prepared||busy)return;
+          busy=true;validate();for(const f of [title,category,make,photoLabel,picker])f.disabled=true;
+          message.textContent='Saving named diagram and image…';
+          try{
+            await rpc('save_photo_diagram_image_v1',{
+              p_diagram_id:diagramId,p_photo_id:photoId,p_create_diagram:!d,
+              p_title:title.value.trim()||d?.title||'',p_category:category.value,p_make:make.value.trim(),
+              p_label:photoLabel.value.trim(),p_width:prepared.width,p_height:prepared.height,p_jpeg_base64:prepared.base64
+            });
+            if(!alive(n))return;await openDiagram(diagramId,photoId);
+          }catch(e){if(alive(n))message.textContent='Unable to confirm save: '+(e.message||String(e))+'. Retry the same photo to avoid duplicates.';}
+          finally{if(alive(n)){busy=false;for(const f of [title,category,make,photoLabel,picker])f.disabled=false;validate();}}
+        }
+      }
+      function editDiagram(d){
+        if(!editor())return;
+        const n=++serial;clearCallout();
+        base('Edit diagram','Changing the name does not affect any saved callouts.',[button('Cancel',()=>openDiagram(d.id))]);
+        const title=input('Diagram name',d.title),category=dropdown(PHOTO_DIAGRAM_CATEGORIES,d.category),make=input('Make / model',d.vehicle_make||'',80),message=status('');
+        const save=button('Save changes',async()=>{
+          if(!alive(n)||!editor()||save.disabled||!title.value.trim())return;save.disabled=true;message.textContent='Saving…';
+          try{await rpc('edit_photo_diagram_v1',{p_diagram_id:d.id,p_title:title.value.trim(),p_category:category.value,p_make:make.value.trim(),p_archived:d.archived});if(alive(n))await openDiagram(d.id);}
+          catch(e){if(alive(n)){message.textContent='Could not save: '+(e.message||String(e));save.disabled=false;}}
+        },'primary');
+        root.append(panel(field('Diagram name',title),field('Category',category),field('Make / model',make),message,save));
+      }
+      async function archiveDiagram(d){
+        if(!editor()||!confirm(d.archived?'Restore this diagram?':'Archive this diagram? Its photos and callouts will be retained.'))return;
+        const n=++serial;clearCallout();base(d.title,'Saving archive status…');const msg=status('Please wait…');root.append(msg);
+        try{await rpc('edit_photo_diagram_v1',{p_diagram_id:d.id,p_title:d.title,p_category:d.category,p_make:d.vehicle_make,p_archived:!d.archived});if(alive(n))await list();}
+        catch(e){if(alive(n)){msg.textContent=e.message||String(e);root.append(button('Back',()=>openDiagram(d.id)));}}
+      }
+      function editPhoto(d,p){
+        if(!editor())return;
+        const n=++serial;clearCallout();base('Rename photo','Existing callout locations stay unchanged.',[button('Cancel',()=>openDiagram(d.id,p.id))]);
+        const label=input('Photo view name',p.label),message=status('');
+        const save=button('Save photo name',async()=>{
+          if(!alive(n)||!editor()||save.disabled||!label.value.trim())return;save.disabled=true;message.textContent='Saving…';
+          try{await rpc('edit_photo_diagram_view_v1',{p_diagram_id:d.id,p_photo_id:p.id,p_label:label.value.trim(),p_archived:p.archived});if(alive(n))await openDiagram(d.id,p.id);}
+          catch(e){if(alive(n)){message.textContent=e.message||String(e);save.disabled=false;}}
+        },'primary');
+        root.append(panel(field('Photo view name',label),message,save));
+      }
+      async function archivePhoto(d,p){
+        if(!editor()||!confirm(p.archived?'Restore this photo?':'Archive this photo? Saved callouts will remain attached to it.'))return;
+        const n=++serial;clearCallout();base(d.title,'Saving photo status…');const msg=status('Please wait…');root.append(msg);
+        try{await rpc('edit_photo_diagram_view_v1',{p_diagram_id:d.id,p_photo_id:p.id,p_label:p.label,p_archived:!p.archived});if(alive(n))await openDiagram(d.id,p.archived?p.id:null);}
+        catch(e){if(alive(n)){msg.textContent=e.message||String(e);root.append(button('Back',()=>openDiagram(d.id,p.id)));}}
+      }
+      return {show(){session=state.user?.id;filterText='';filterCategory='All categories';showArchived=false;showArchivedViews=false;return list();},cancel};
+    }
+
     function initializeFifthWheelDiagrams() {
       const dialog = document.getElementById('diagramDialog');
       const assembly = document.getElementById('diagramAssembly');
@@ -2349,14 +2661,22 @@ for(const id of ['scope','make','side','permit'])$(id).addEventListener('change'
       const assemblyCards = document.getElementById('diagramAssemblyCards');
       const heading = document.getElementById('diagramTitle');
       let currentFolder = null;
-
+      const photoDiagramView = document.getElementById('photoDiagramView');
+      const photoDiagramLibrary = initializePhotoDiagramLibrary({root:photoDiagramView,dialog,back:()=>showFolders(),openPart:openPartInSearch});
+      function openPhotoDiagramLibrary(){
+        resetDiagramSelection();
+        currentFolder=null;
+        heading.textContent='Photo Diagrams';
+        showDiagramView(photoDiagramView);
+        photoDiagramLibrary.show();
+      }
       function showDiagramView(view) {
-        [folderView,assemblyView,detailView].forEach(section=>section.hidden = section !== view);
+        [folderView,assemblyView,detailView,photoDiagramView].forEach(section=>section.hidden = section !== view);
         dialog.scrollTop = 0;
       }
 
       function resetDiagramSelection() {
-        customStandard?.destroy();customStandard=null;standardLinker.cancel();
+        photoDiagramLibrary.cancel();customStandard?.destroy();customStandard=null;standardLinker.cancel();
         frontEndReference.cancel();
         landingGearReference.cancel();
         serviceJobAidReference.cancel();
@@ -2369,6 +2689,16 @@ for(const id of ['scope','make','side','permit'])$(id).addEventListener('change'
         resetDiagramSelection();
         heading.textContent = 'Exploded Diagrams';
         folderGroups.replaceChildren();
+        const photoTitle=document.createElement('h3');
+        photoTitle.className='diagram-folder-section';photoTitle.textContent='Shared diagrams';
+        const photoGrid=document.createElement('div');photoGrid.className='diagram-folder-grid';
+        const photoButton=document.createElement('button');photoButton.type='button';photoButton.className='diagram-folder-card';
+        photoButton.innerHTML='<svg viewBox="0 0 40 36" aria-hidden="true"><rect x="4" y="5" width="32" height="26" rx="4" stroke="currentColor" stroke-width="2.5" fill="none"/><circle cx="13" cy="13" r="3" fill="currentColor"/><path d="M6 27l10-9 7 6 6-8 7 9" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+        const photoBody=document.createElement('span');const photoName=document.createElement('strong');photoName.textContent='Photo diagrams';
+        const photoSub=document.createElement('small');photoSub.textContent='Your named images & linked parts';
+        photoBody.append(photoName,photoSub);photoButton.append(photoBody);
+        photoButton.addEventListener('click',openPhotoDiagramLibrary);photoGrid.append(photoButton);
+        folderGroups.append(photoTitle,photoGrid);
         const groups = [...new Set(diagramFolders.map(folder=>folder.group))];
         groups.forEach(group=>{
           const title = document.createElement('h3');
@@ -2458,8 +2788,8 @@ for(const id of ['scope','make','side','permit'])$(id).addEventListener('change'
       }
 
       document.getElementById('openDiagrams').addEventListener('click',()=>{showFolders();dialog.showModal();});
-      document.getElementById('closeDiagrams').addEventListener('click',()=>{lookupRequest++;customStandard?.destroy();customStandard=null;standardLinker.cancel();frontEndReference.cancel();landingGearReference.cancel();serviceJobAidReference.cancel();dialog.close();});
-      dialog.addEventListener('close',()=>{customStandard?.destroy();customStandard=null;standardLinker.cancel();frontEndReference.cancel();landingGearReference.cancel();serviceJobAidReference.cancel();});
+      document.getElementById('closeDiagrams').addEventListener('click',()=>{lookupRequest++;photoDiagramLibrary.cancel();customStandard?.destroy();customStandard=null;standardLinker.cancel();frontEndReference.cancel();landingGearReference.cancel();serviceJobAidReference.cancel();dialog.close();});
+      dialog.addEventListener('close',()=>{photoDiagramLibrary.cancel();customStandard?.destroy();customStandard=null;standardLinker.cancel();frontEndReference.cancel();landingGearReference.cancel();serviceJobAidReference.cancel();});
       document.getElementById('backDiagramFolders').addEventListener('click',showFolders);
       document.getElementById('backAllDiagramFolders').addEventListener('click',showFolders);
       document.getElementById('backDiagramAssemblies').addEventListener('click',()=>{if(currentFolder)showMake(currentFolder);else showFolders();});
@@ -3887,9 +4217,6 @@ for(const id of ['scope','make','side','permit'])$(id).addEventListener('change'
 
 </body>
 </html>
-
-
-
 
 
 
