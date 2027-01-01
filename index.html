@@ -517,7 +517,7 @@ body{background:var(--page-top)}.wrap{max-width:none;padding:14px 24px}body:has(
     <button class="nav-page" data-page="manual" type="button">Add Part</button>
     <button class="nav-page" data-page="import" type="button">Import Parts</button>
     <button id="navReview" class="nav-page" data-page="review" type="button">Review Queue</button>
-    <button id="navInvite" class="nav-page" type="button" hidden style="display:none">Invite Person</button>
+    <button id="navInvite" class="nav-page" type="button" hidden style="display:none">Manage People</button>
     <div id="navHistory" class="nav-history" aria-live="polite">Monthly data: loading…</div>
   </nav>
   <main class="parts-main" id="partsMain">
@@ -860,7 +860,8 @@ body{background:var(--page-top)}.wrap{max-width:none;padding:14px 24px}body:has(
   </div>
 </div>
     <dialog id="inviteDialog" aria-labelledby="inviteTitle" style="width:min(520px,92vw);background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:18px;padding:18px">
-      <h2 id="inviteTitle">Invite someone</h2>
+      <h2 id="inviteTitle">Manage people</h2>
+      <h3>Invite someone</h3>
       <p class="muted">They can search and view parts, including costs in the notes. They cannot change anything.</p>
       <div id="inviteMessage" role="status"></div>
       <form id="inviteForm">
@@ -873,6 +874,9 @@ body{background:var(--page-top)}.wrap{max-width:none;padding:14px 24px}body:has(
         <input id="inviteLink" type="text" readonly />
         <div class="actions"><button id="copyInviteBtn" type="button">Copy link</button></div>
       </div>
+      <h3 style="margin-top:20px">People with accounts</h3>
+      <div id="peopleMessage" role="status"></div>
+      <div id="peopleList" class="related-list"></div>
     </dialog>
     <dialog id="diagramDialog" aria-labelledby="diagramTitle">
       <div class="section-title">
@@ -3780,6 +3784,74 @@ for(const id of ['scope','make','side','permit'])$(id).addEventListener('change'
       byId('createInviteBtn').disabled = false;
       byId('copyInviteBtn').textContent = 'Copy link';
       showMessage(byId('inviteMessage'), '');
+      peopleRequest++;
+      byId('peopleList').replaceChildren();
+      showMessage(byId('peopleMessage'), '');
+    }
+
+    let peopleRequest = 0;
+    async function callPeopleService(body) {
+      const { data, error } = await state.supabase.functions.invoke('invite-user', { body });
+      if (error) {
+        let reason = '';
+        try { reason = (await error.context.json()).error; } catch {}
+        throw new Error(reason || 'The people service is not available. Check that invite-user is deployed in Supabase.');
+      }
+      return data;
+    }
+
+    async function loadPeople() {
+      if (!state.canEditProtected) return;
+      const request = ++peopleRequest;
+      showMessage(byId('peopleMessage'), 'Loading people…', 'warning');
+      try {
+        const data = await callPeopleService({ action: 'list' });
+        if (request !== peopleRequest) return;
+        if (!Array.isArray(data?.people)) throw new Error('The people list is not available. Deploy the latest invite-user code in Supabase.');
+        showMessage(byId('peopleMessage'), '');
+        byId('peopleList').replaceChildren(...data.people.map(person => {
+          const row = document.createElement('div');
+          row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--border);padding-bottom:10px';
+          const info = document.createElement('div');
+          info.style.cssText = 'min-width:0;overflow-wrap:anywhere';
+          const email = document.createElement('strong');
+          email.textContent = person.email;
+          const detail = document.createElement('div');
+          detail.className = 'muted small';
+          detail.textContent = (person.editor ? 'Editor' : 'View only') + ' · ' + (!person.confirmed ? 'Not set up yet'
+            : person.last_sign_in_at ? 'Last sign-in ' + new Date(person.last_sign_in_at).toLocaleDateString() : 'Never signed in');
+          info.append(email, detail);
+          row.append(info);
+          if (!person.editor) {
+            const remove = document.createElement('button');
+            remove.type = 'button';
+            remove.className = 'danger';
+            remove.style.cssText = 'width:auto;flex:none';
+            remove.textContent = 'Remove';
+            remove.setAttribute('aria-label', 'Remove ' + person.email);
+            remove.addEventListener('click', () => removePerson(person, remove));
+            row.append(remove);
+          }
+          return row;
+        }));
+      } catch (err) {
+        if (request === peopleRequest) showMessage(byId('peopleMessage'), escapeHtml(err.message || String(err)), 'error');
+      }
+    }
+
+    async function removePerson(person, button) {
+      if (!state.canEditProtected) return;
+      if (!confirm('Remove ' + person.email + '? They will lose access to Parts Search. This cannot be undone, but you can invite them again.')) return;
+      const session = peopleRequest;
+      button.disabled = true;
+      try {
+        await callPeopleService({ action: 'remove', id: person.id });
+        if (session !== peopleRequest) return;
+        await loadPeople();
+        if (peopleRequest === session + 1 && !byId('peopleMessage').textContent) showMessage(byId('peopleMessage'), escapeHtml(person.email) + ' was removed.', 'success');
+      } catch (err) {
+        if (session === peopleRequest) { button.disabled = false; showMessage(byId('peopleMessage'), escapeHtml(err.message || String(err)), 'error'); }
+      }
     }
 
     async function createInvite(event) {
@@ -3792,18 +3864,14 @@ for(const id of ['scope','make','side','permit'])$(id).addEventListener('change'
       button.disabled = true;
       showMessage(byId('inviteMessage'), 'Creating link…', 'warning');
       try {
-        const { data, error } = await state.supabase.functions.invoke('invite-user', { body: { email } });
-        if (error) {
-          let reason = '';
-          try { reason = (await error.context.json()).error; } catch {}
-          throw new Error(reason || 'The invite service is not available. Check that invite-user is deployed in Supabase.');
-        }
+        const data = await callPeopleService({ action: 'invite', email });
         if (request !== inviteRequest) return;
         if (!data?.link) throw new Error('No link was returned.');
         byId('inviteLink').value = data.link;
         byId('copyInviteBtn').textContent = 'Copy link';
         byId('inviteResult').hidden = false;
         showMessage(byId('inviteMessage'), `Link ready for ${escapeHtml(data.email)}. Send it only to them.`, 'success');
+        loadPeople();
       } catch (err) {
         if (request === inviteRequest) showMessage(byId('inviteMessage'), escapeHtml(err.message || String(err)), 'error');
       } finally {
@@ -4000,7 +4068,7 @@ for(const id of ['scope','make','side','permit'])$(id).addEventListener('change'
 
         el.loginBtn.addEventListener('click', login);
         el.forgotPasswordBtn.addEventListener('click', sendPasswordReset);
-        byId('navInvite').addEventListener('click', () => { if (!state.canEditProtected) return; clearInvite(); byId('inviteDialog').showModal(); });
+        byId('navInvite').addEventListener('click', () => { if (!state.canEditProtected) return; clearInvite(); byId('inviteDialog').showModal(); loadPeople(); });
         byId('inviteDialog').addEventListener('close', clearInvite);
         byId('closeInviteBtn').addEventListener('click', () => byId('inviteDialog').close());
         byId('inviteForm').addEventListener('submit', createInvite);
